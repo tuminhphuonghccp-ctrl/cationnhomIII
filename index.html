@@ -1,0 +1,4136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng Thí Nghiệm Ảo: Cation Nhóm III (Zn²⁺, Al³⁺) – Tích Hợp Vòng Quay 2A1</title>
+  <style>
+    /* ==========================================================================
+       1. BIẾN THIẾT KẾ XANH Y TẾ (MEDICAL SKY-BLUE) - 100% OFFLINE
+       ========================================================================== */
+    :root {
+      --bg-page: #eef6fc;
+      --surface: #ffffff;
+      --surface-soft: #f4f9fd;
+      --border: #c5dcf0;
+      --border-strong: #7fb3e0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --shadow-sm: 0 2px 8px rgba(2, 132, 199, 0.08);
+      --shadow-md: 0 8px 22px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(155deg, #e0f2fe 0%, #f0f9ff 52%, #e6f4f1 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.38;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Định dạng công thức hóa học chuẩn */
+    .chem sub, .chem sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    .chem sup { top: -0.45em; font-weight: 800; }
+    .chem sub { bottom: -0.22em; font-weight: 700; }
+
+    /* ==========================================================================
+       2. THANH TIÊU ĐỀ TRÊN CÙNG (HEADER)
+       ========================================================================== */
+    .top-header {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(12, 74, 110, 0.28);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: clamp(0.95rem, 1.4vw, 1.18rem);
+      font-weight: 900;
+      letter-spacing: 0.25px;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #bae6fd;
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.25);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #e0f2fe;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .mode-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .mode-btn.active {
+      background: #ffffff;
+      color: #0369a1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .mode-btn.active.detective {
+      background: #f59e0b;
+      color: #ffffff;
+    }
+
+    .h-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+    .h-btn:hover { background: rgba(255, 255, 255, 0.26); transform: translateY(-1px); }
+    .h-btn.btn-wheel {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+      border-color: #fbcfe8;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(219, 39, 119, 0.38);
+    }
+    .h-btn.btn-wheel:hover { filter: brightness(1.08); }
+    .h-btn.btn-warmup {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      border-color: #fef08a;
+      color: #ffffff;
+      box-shadow: 0 3px 12px rgba(234, 88, 12, 0.42);
+    }
+    .h-btn.btn-warmup:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .h-btn.btn-chart {
+      background: #fbbf24;
+      border-color: #fef08a;
+      color: #451a03;
+    }
+    .h-btn.btn-chart:hover { background: #f59e0b; color: #ffffff; }
+
+    /* ==========================================================================
+       3. BỐ CỤC 3 CỘT CHÍNH
+       ========================================================================== */
+    .workspace {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 12px 14px 20px;
+      display: grid;
+      grid-template-columns: 280px 1fr 250px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .panel-head {
+      background: linear-gradient(90deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-bottom: 2px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #0c4a6e;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .panel-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* ==========================================================================
+       4. CỘT TRÁI – KỆ HÓA CHẤT & CÔNG TẮC NHỎ VÀI GIỌT / CHO DƯ
+       ========================================================================== */
+    .shelf-scroll {
+      max-height: calc(100vh - 125px);
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .shelf-scroll::-webkit-scrollbar { width: 6px; }
+    .shelf-scroll::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 6px; }
+
+    .dose-toggle-box {
+      background: #f0f9ff;
+      border: 2px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 7px 8px;
+    }
+    .dose-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+    .dose-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e0f2fe;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 4px;
+    }
+    .dose-btn {
+      border: none;
+      background: transparent;
+      color: #0369a1;
+      padding: 6px 5px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .dose-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+    }
+    .dose-btn.active.excess {
+      background: #d97706;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35);
+    }
+
+    .chem-group-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border-left: 4px solid #0284c7;
+      letter-spacing: 0.25px;
+    }
+    .chem-group-title.group-reagent {
+      color: #9a3412;
+      background: #ffedd5;
+      border-left-color: #ea580c;
+    }
+    .chem-group-title.group-specific {
+      color: #065f46;
+      background: #d1fae5;
+      border-left-color: #059669;
+    }
+
+    .chem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .draggable-item {
+      touch-action: none;
+      cursor: grab;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .draggable-item:active { cursor: grabbing; }
+
+    .chem-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 7px 10px;
+    }
+    .chem-item:hover {
+      border-color: var(--primary);
+      background: #e0f2fe;
+      transform: translateX(3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bottle-mini {
+      width: 30px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .b-cap {
+      width: 14px;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 3px 3px 0 0;
+    }
+    .b-neck {
+      width: 10px;
+      height: 5px;
+      background: #f8fafc;
+      border-left: 1.5px solid #64748b;
+      border-right: 1.5px solid #64748b;
+    }
+    .b-body {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px 6px 7px 7px;
+      border: 2px solid #64748b;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .b-liquid {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 68%;
+      border-top: 1px solid rgba(15, 23, 42, 0.12);
+    }
+    .b-shine {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      width: 4px;
+      height: 17px;
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 4px;
+    }
+
+    .chem-meta { flex: 1; min-width: 0; }
+    .chem-formula {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chem-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge-tag {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #fed7aa;
+      color: #9a3412;
+    }
+    .badge-tag.zn {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+    .badge-tag.al {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    /* ==========================================================================
+       5. KHU VỰC GIỮA – THANH ĐIỀU KHIỂN LỚP HỌC, BÀN THÍ NGHIỆM & NHẬT KÝ
+       ========================================================================== */
+    .center-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .classroom-bar {
+      background: linear-gradient(90deg, #ffffff 0%, #f0f9ff 100%);
+      border: 2px solid #7dd3fc;
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .active-student-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .student-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e0f2fe;
+      border: 1.5px solid #38bdf8;
+      color: #0c4a6e;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+    .student-pill.has-student {
+      background: #fdf2f8;
+      border-color: #f472b6;
+      color: #9d174d;
+    }
+    .student-pts-tag {
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+    .cb-btn {
+      border: none;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s;
+    }
+    .cb-btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+    .cb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .cb-btn-plus {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+    }
+    .cb-btn-wheel {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #ffffff;
+    }
+
+    .inline-timer-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      padding: 4px 8px;
+      border-radius: 12px;
+    }
+    .inline-timer-digits {
+      font-size: 1.45rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #0369a1;
+      min-width: 72px;
+      text-align: center;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: #f0f9ff;
+      letter-spacing: 0.5px;
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .inline-timer-digits.warn {
+      color: #c2410c;
+      background: #ffedd5;
+    }
+    .inline-timer-digits.danger {
+      color: #ffffff;
+      background: #dc2626;
+      animation: timerBlink 0.55s infinite alternate;
+    }
+    .t-chip {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .t-chip:hover:not(:disabled), .t-chip.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+    .t-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+    .t-chip.start-btn {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+    .t-chip.start-btn.running {
+      background: #f59e0b;
+      border-color: #d97706;
+    }
+
+    .status-strip {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .status-hint {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+    .tip-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .detective-panel {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .det-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .det-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #78350f;
+    }
+    .det-scoreboard {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .score-badge {
+      background: #15803d;
+      color: #ffffff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .score-badge.rounds {
+      background: #0284c7;
+    }
+
+    .det-answers-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .det-select-card {
+      background: #ffffff;
+      border: 2px solid #fcd34d;
+      border-radius: 10px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .det-select-card.correct { border-color: #16a34a; background: #dcfce7; }
+    .det-select-card.wrong { border-color: #dc2626; background: #fee2e2; }
+    .det-select-card label {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #78350f;
+      white-space: nowrap;
+    }
+    .det-select {
+      flex: 1;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 6px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .det-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .btn-grade {
+      border: none;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(21, 128, 61, 0.25);
+    }
+    .btn-grade:hover { filter: brightness(1.08); }
+    .btn-grade:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-new-round {
+      border: none;
+      background: #0284c7;
+      color: #ffffff;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-new-round:hover { background: #0369a1; }
+
+    .bench-stage {
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 68%, #cbd5e1 68%, #94a3b8 71%, #e2e8f0 71%, #cbd5e1 100%);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 14px 16px 16px;
+      position: relative;
+      min-height: 375px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .rack-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: end;
+      padding-top: 36px;
+      z-index: 5;
+    }
+
+    .rack-wood-top {
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      bottom: 162px;
+      height: 11px;
+      background: linear-gradient(180deg, #b45309, #92400e, #78350f);
+      border-radius: 6px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.22);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .rack-wood-bottom {
+      position: absolute;
+      left: 1%;
+      right: 1%;
+      bottom: 84px;
+      height: 15px;
+      background: linear-gradient(180deg, #a16207, #854d0e, #713f12);
+      border-radius: 7px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .tube-slot {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 315px;
+      justify-content: flex-end;
+      border-radius: 16px;
+      padding: 8px 6px;
+      transition: all 0.18s ease;
+    }
+
+    .empty-slot-box {
+      width: 100%;
+      height: 265px;
+      border: 3px dashed #7dd3fc;
+      border-radius: 16px;
+      background: rgba(240, 249, 255, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      gap: 8px;
+      color: #0369a1;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .empty-slot-box:hover {
+      background: rgba(224, 242, 254, 0.96);
+      border-color: #0284c7;
+    }
+
+    .tube-slot.drop-highlight .empty-slot-box {
+      border-color: #0284c7;
+      border-style: solid;
+      background: rgba(186, 230, 253, 0.96);
+      box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.28);
+      transform: scale(1.03);
+    }
+    .tube-slot.drop-highlight .glass-tube {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.9);
+      transform: scale(1.04);
+    }
+
+    .tube-slot.is-active {
+      background: rgba(224, 242, 254, 0.56);
+      box-shadow: inset 0 0 0 2.5px #0284c7;
+    }
+    .tube-slot.is-active .glass-tube {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.35), 0 8px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .tube-header-tag {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .tube-header-tag.mystery-tag {
+      background: #b45309;
+    }
+    .active-dot {
+      background: #38bdf8;
+      color: #082f49;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .tube-visual {
+      position: relative;
+      height: 192px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .tube-visual.shaking { animation: tubeShake 0.13s ease-in-out 8; }
+    .tube-visual.centrifuging { animation: tubeCentrifuge 0.09s linear 18; }
+
+    .pipette-box {
+      position: absolute;
+      top: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+    .pipette-box.dropping { opacity: 1; }
+    .pip-bulb {
+      width: 16px;
+      height: 18px;
+      background: #ef4444;
+      border-radius: 8px 8px 3px 3px;
+    }
+    .pip-stem {
+      width: 7px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #475569;
+      border-radius: 0 0 3px 3px;
+    }
+    .pip-drop {
+      width: 8px;
+      height: 11px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      margin-top: 2px;
+      animation: dropFall 0.42s linear infinite;
+    }
+
+    .tube-rim {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 74px;
+      height: 10px;
+      border: 2.5px solid #64748b;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      z-index: 14;
+      pointer-events: none;
+    }
+    .glass-tube {
+      width: 66px;
+      height: 184px;
+      border: 3px solid #64748b;
+      border-top: none;
+      border-radius: 0 0 34px 34px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.72) 0%, rgba(224,242,254,0.22) 45%, rgba(255,255,255,0.6) 100%);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 3px 0 9px rgba(255, 255, 255, 0.9), 0 6px 14px rgba(15, 23, 42, 0.14);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .glass-glare {
+      position: absolute;
+      top: 10px;
+      left: 8px;
+      width: 8px;
+      height: 148px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.12));
+      border-radius: 8px;
+      z-index: 12;
+      pointer-events: none;
+    }
+    .tube-ticks {
+      position: absolute;
+      right: 4px;
+      top: 24px;
+      bottom: 34px;
+      width: 12px;
+      z-index: 11;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .tube-ticks span {
+      display: block;
+      height: 1.5px;
+      background: rgba(71, 85, 105, 0.45);
+      width: 8px;
+    }
+    .tube-ticks span:nth-child(odd) { width: 12px; }
+
+    .liquid-layer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 0%;
+      background: rgba(186, 230, 253, 0.42);
+      transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.85s ease;
+      z-index: 3;
+    }
+    .liquid-meniscus {
+      position: absolute;
+      top: -3px;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 50%;
+    }
+
+    .precip-layer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 0%;
+      border-radius: 0 0 30px 30px;
+      opacity: 0;
+      transition: height 0.65s ease, background-color 0.55s ease, opacity 0.45s ease;
+      z-index: 6;
+    }
+    .precip-layer.gelatinous {
+      background: radial-gradient(circle at 50% 25%, rgba(255,255,255,0.96) 0%, rgba(241,245,249,0.88) 65%, rgba(226,232,240,0.95) 100%) !important;
+      border-top: 3px dotted rgba(255, 255, 255, 0.95);
+      box-shadow: inset 0 6px 12px rgba(255, 255, 255, 0.9);
+    }
+    .precip-layer.compacted {
+      border-top: 2.5px solid rgba(15, 23, 42, 0.25);
+      filter: contrast(1.08);
+    }
+
+    .fx-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .precip-grain {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      animation: grainFall 0.9s ease-in forwards;
+    }
+    .co2-bubble {
+      position: absolute;
+      bottom: 18px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 4px rgba(14, 165, 233, 0.5);
+      animation: gasRise 1.05s ease-out infinite;
+    }
+    .gas-tag {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0ea5e9;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(14, 165, 233, 0.4);
+      animation: floatBadge 1s ease-in-out infinite alternate;
+      white-space: nowrap;
+    }
+
+    .tube-footer {
+      margin-top: 12px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+    }
+    .tube-contents-text {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0c4a6e;
+      text-align: center;
+      min-height: 20px;
+      word-break: break-word;
+    }
+    .tube-mini-actions {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+    }
+    .t-btn {
+      flex: 1;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 4px 6px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .t-btn:hover { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+    .t-btn.btn-del:hover { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+
+    /* ==========================================================================
+       6. KHUNG NHẬT KÝ THÍ NGHIỆM & PHƯƠNG TRÌNH ION
+       ========================================================================== */
+    .log-panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .latest-log {
+      padding: 12px 16px;
+      background: linear-gradient(90deg, #f0f9ff 0%, #ffffff 100%);
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+    .log-main {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .log-eq {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 8px;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+    .log-warn {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #9a3412;
+      background: #ffedd5;
+      border-left: 4px solid #ea580c;
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+    .history-list {
+      max-height: 125px;
+      overflow-y: auto;
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: #f8fafc;
+    }
+    .history-item {
+      font-size: 0.8rem;
+      color: #334155;
+      font-weight: 600;
+      padding-left: 8px;
+      border-left: 3px solid #38bdf8;
+    }
+
+    /* ==========================================================================
+       7. CỘT PHẢI – KỆ DỤNG CỤ
+       ========================================================================== */
+    .tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tool-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 2px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 10px 11px;
+    }
+    .tool-item:hover {
+      border-color: var(--primary);
+      background: #e0f2fe;
+      transform: translateX(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+    .tool-item.featured-tube {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      border: 2.5px solid #0284c7;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+    }
+    .tool-item.featured-tube:hover {
+      background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%);
+      transform: scale(1.02);
+    }
+    .tool-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .tool-name {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .tool-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .guide-box {
+      background: #f5f3ff;
+      border: 1.5px solid #c4b5fd;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.78rem;
+      color: #4c1d95;
+      line-height: 1.48;
+    }
+    .guide-box strong { color: #5b21b6; }
+
+    /* ==========================================================================
+       8. PHẦN TỬ GHOST BAY THEO CON TRỎ (CUSTOM POINTER EVENTS)
+       ========================================================================== */
+    .drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(255, 255, 255, 0.96);
+      border: 2.5px solid #0284c7;
+      border-radius: 14px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 14px 28px rgba(2, 132, 199, 0.35);
+      font-weight: 900;
+      color: #0c4a6e;
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       9. MODAL VÒNG QUAY NGẪU NHIÊN 2A1 & CONFETTI
+       ========================================================================== */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1200;
+    }
+
+    .wheel-modal-card {
+      max-width: 1020px;
+      padding: 18px 22px;
+    }
+    .wheel-modal-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .wheel-left-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .wheel-stage {
+      position: relative;
+      width: min(410px, 56vh, 80vw);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #wheel-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.22), 0 0 0 6px #ffffff, 0 0 0 10px #7dd3fc;
+    }
+    .wheel-pointer {
+      position: absolute;
+      right: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 36px;
+      z-index: 20;
+      transform-origin: 85% 50%;
+      transition: transform 0.06s ease-out;
+      filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.35));
+      pointer-events: none;
+    }
+    .wheel-pointer.tick-bounce {
+      transform: translateY(-50%) rotate(-18deg);
+    }
+    .center-spin-btn {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      z-index: 15;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      transition: transform 0.14s;
+    }
+    .center-spin-btn:hover:not(:disabled) { transform: scale(1.07); }
+    .center-spin-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-spin-big {
+      border: none;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 10px 28px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.32);
+      transition: transform 0.15s;
+    }
+    .btn-spin-big:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-spin-big:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .winner-result-box {
+      width: 100%;
+      background: linear-gradient(135deg, #fdf2f8 0%, #eff6ff 100%);
+      border: 2.5px solid #ec4899;
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: center;
+      animation: popIn 0.24s ease;
+    }
+    .winner-result-title {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #be185d;
+      text-transform: uppercase;
+    }
+    .winner-result-name {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 4px 0 10px;
+    }
+    .winner-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .w-act-btn {
+      border: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .w-act-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .w-act-30 { background: #0284c7; color: #ffffff; }
+    .w-act-60 { background: #16a34a; color: #ffffff; }
+    .w-act-remove { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+    .w-act-keep { background: #f1f5f9; color: #1e293b; border: 1.5px solid #cbd5e1; }
+
+    .wheel-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wheel-stats-bar {
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wheel-remain-pill {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #0369a1;
+    }
+    .wheel-mini-btn {
+      border: 1.5px solid #7dd3fc;
+      background: #ffffff;
+      color: #0369a1;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .wheel-mini-btn:hover { background: #e0f2fe; }
+
+    .called-list-box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+    .called-list-head {
+      background: #e0f2fe;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #0c4a6e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .called-list-scroll {
+      max-height: 270px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .called-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 10px;
+      padding: 6px 9px;
+    }
+    .called-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .called-stt {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .called-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .called-meta {
+      font-size: 0.7rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .called-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .pts-chip {
+      background: #dcfce7;
+      color: #15803d;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+    .btn-add-pt {
+      border: none;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-add-pt:hover { background: #15803d; }
+
+    .edit-class-box {
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 10px;
+      background: #f0f9ff;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .edit-class-area {
+      width: 100%;
+      height: 150px;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 9px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       9.5. MODAL KHỞI ĐỘNG 5 CÂU (TỐI ƯU MÁY CHIẾU)
+       ========================================================================== */
+    .warmup-modal-card {
+      max-width: 960px;
+      padding: 18px 24px 22px;
+      border: 3px solid #f59e0b;
+    }
+    .warmup-top-bar {
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #fcd34d;
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .warmup-student-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .warmup-timer-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1.5px solid #fcd34d;
+      padding: 4px 8px;
+      border-radius: 11px;
+    }
+    .warmup-timer-digits {
+      font-size: 1.35rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #b45309;
+      min-width: 64px;
+      text-align: center;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: #fef3c7;
+    }
+    .warmup-timer-digits.danger {
+      background: #dc2626;
+      color: #ffffff;
+      animation: timerBlink 0.55s infinite alternate;
+    }
+    .warmup-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .warmup-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+    .warmup-nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .warmup-question-box {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+    .warmup-q-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #b45309;
+      margin-bottom: 5px;
+    }
+    .warmup-q-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.48;
+    }
+    .warmup-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .warmup-opt-btn {
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      transition: all 0.15s ease;
+    }
+    .warmup-opt-btn:hover:not(:disabled) {
+      border-color: #0284c7;
+      background: #f0f9ff;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .warmup-opt-btn.is-correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
+    }
+    .warmup-opt-btn.is-wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+    .opt-finger {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .warmup-opt-btn.is-correct .opt-finger { background: #16a34a; color: #ffffff; }
+    .warmup-opt-btn.is-wrong .opt-finger { background: #dc2626; color: #ffffff; }
+    .warmup-feedback {
+      background: linear-gradient(90deg, #ecfdf5 0%, #f0f9ff 100%);
+      border: 2px solid #10b981;
+      border-left: 6px solid #059669;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #064e3b;
+      margin-bottom: 12px;
+      animation: popIn 0.2s ease;
+    }
+    .warmup-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-enter-lab {
+      border: none;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+    .btn-enter-lab:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* ==========================================================================
+       10. TOAST & MODALS CHUNG (SƠ ĐỒ 3 & CHẤM ĐIỂM)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-110px);
+      z-index: 1300;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast-info { background: #0369a1; color: #ffffff; }
+    .toast-success { background: #15803d; color: #ffffff; }
+    .toast-warn { background: #b45309; color: #ffffff; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 880px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.22s ease;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .modal-title { font-size: 1.15rem; font-weight: 900; color: #0c4a6e; }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: #475569;
+    }
+    .modal-close:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* Sơ đồ 3: Nhóm I, II, III */
+    .fc-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .fc-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .fc-step-box {
+      background: #e0f2fe;
+      border: 2.5px solid #0284c7;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 900;
+      color: #0c4a6e;
+      min-width: 215px;
+      text-align: center;
+    }
+    .fc-arrow-right { font-weight: 900; color: #0369a1; font-size: 1.1rem; }
+    .fc-arrow-down { padding-left: 74px; font-weight: 800; color: #475569; font-size: 0.9rem; }
+    .fc-branch-result {
+      flex: 1;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .fc-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .fc-sub-card {
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .fc-sub-card.zn {
+      background: #f5f3ff;
+      border: 2px solid #8b5cf6;
+      color: #4c1d95;
+    }
+    .fc-sub-card.al {
+      background: #fff7ed;
+      border: 2px solid #f97316;
+      color: #7c2d12;
+    }
+
+    /* Animations */
+    @keyframes dropFall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(46px); opacity: 0.15; }
+    }
+    @keyframes grainFall {
+      0% { transform: translateY(0) scale(1); opacity: 0.95; }
+      100% { transform: translateY(96px) scale(0.75); opacity: 0; }
+    }
+    @keyframes gasRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0.95; }
+      100% { transform: translateY(-95px) scale(1.25); opacity: 0; }
+    }
+    @keyframes floatBadge {
+      0% { transform: translateX(-50%) translateY(0); }
+      100% { transform: translateX(-50%) translateY(-4px); }
+    }
+    @keyframes tubeShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+    @keyframes tubeCentrifuge {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-3px) rotate(-3deg); }
+      75% { transform: translateX(3px) rotate(3deg); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes timerBlink {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0.72; transform: scale(1.04); }
+    }
+
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 1fr; }
+      .shelf-scroll { max-height: none; }
+      .chem-list, .tool-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      }
+      .det-answers-row, .wheel-modal-grid, .fc-sub-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .rack-grid { grid-template-columns: 1fr; }
+      .rack-wood-top, .rack-wood-bottom { display: none; }
+      .winner-actions-grid, .warmup-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas pháo giấy chúc mừng -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ========================================================================
+       1. THANH TIÊU ĐỀ TRÊN CÙNG (HEADER)
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="brand">
+      <div class="brand-icon">🧪</div>
+      <div>
+        <div class="brand-title chem">PHÒNG THÍ NGHIỆM ẢO: CATION NHÓM III (Zn<sup>2+</sup>, Al<sup>3+</sup>)</div>
+        <div class="brand-sub">Hóa học phân tích định tính – Bài 4 • Kéo – Thả mượt mà hoặc Click trực tiếp</div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button id="btn-open-warmup" class="h-btn btn-warmup">🎯 Khởi động (5 câu)</button>
+
+      <div class="mode-switch">
+        <button id="btn-mode-open" class="mode-btn active">🔬 Thực hành mở</button>
+        <button id="btn-mode-detective" class="mode-btn">🕵️‍♂️ Thử thách Thám tử</button>
+      </div>
+
+      <button id="btn-open-wheel" class="h-btn btn-wheel">🎡 Vòng quay 2A1</button>
+      <button id="btn-chart" class="h-btn btn-chart">🗺️ Sơ đồ nhóm I, II, III</button>
+      <button id="btn-reset-all" class="h-btn">🔄 Làm mới bàn</button>
+      <button id="btn-sound" class="h-btn">🔊 Âm thanh: Bật</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. KHÔNG GIAN PHÒNG THÍ NGHIỆM 3 CỘT
+       ======================================================================== -->
+  <main class="workspace">
+    <!-- ==================== CỘT TRÁI: KỆ HÓA CHẤT ==================== -->
+    <aside class="panel">
+      <div class="panel-head">
+        <div class="panel-title">🧴 Kệ Hóa Chất</div>
+      </div>
+      <div class="panel-body shelf-scroll">
+        <!-- Công tắc Nhỏ vài giọt / Cho dư (quan trọng với NaOH 2N) -->
+        <div class="dose-toggle-box">
+          <div class="dose-label">💧 Lượng thuốc thử khi nhỏ (NaOH 2N):</div>
+          <div class="dose-switch">
+            <button id="dose-few" class="dose-btn active">💧 Nhỏ vài giọt</button>
+            <button id="dose-excess" class="dose-btn">🌊 Cho dư</button>
+          </div>
+        </div>
+
+        <!-- Nhóm 1: Dung dịch gốc (ẩn ở chế độ Thử thách) -->
+        <div id="group-1-wrapper">
+          <div class="chem-group-title" style="margin-bottom:6px;">Nhóm 1: Dung dịch gốc</div>
+          <div id="group-1-list" class="chem-list"></div>
+        </div>
+
+        <!-- Nhóm 2: Thuốc thử nhóm & Môi trường -->
+        <div class="chem-group-title group-reagent">Nhóm 2: Thuốc thử nhóm &amp; Môi trường</div>
+        <div id="group-2-list" class="chem-list"></div>
+
+        <!-- Nhóm 3: Thuốc thử khẳng định & Kiểm chứng -->
+        <div class="chem-group-title group-specific">Nhóm 3: Thuốc thử khẳng định &amp; Kiểm chứng</div>
+        <div id="group-3-list" class="chem-list"></div>
+      </div>
+    </aside>
+
+    <!-- ==================== KHU VỰC GIỮA: ĐIỀU KHIỂN LỚP, BÀN THÍ NGHIỆM & NHẬT KÝ ==================== -->
+    <section class="center-area">
+      <!-- THANH ĐIỀU KHIỂN LỚP HỌC & ĐỒNG HỒ TRỰC TIẾP -->
+      <div class="classroom-bar">
+        <div class="active-student-box">
+          <div id="active-student-pill" class="student-pill">
+            <span>🎯 Đang thực hành:</span>
+            <strong id="active-student-name">Chưa chọn học sinh – Bấm Quay tên!</strong>
+            <span id="active-student-pts" class="student-pts-tag hidden">+0đ</span>
+          </div>
+          <button id="btn-bar-plus" class="cb-btn cb-btn-plus" disabled title="Cộng 1 điểm cho học sinh đang thực hành">⭐ +1 điểm</button>
+          <button id="btn-bar-wheel" class="cb-btn cb-btn-wheel">🎡 Quay tên</button>
+        </div>
+
+        <div class="inline-timer-box">
+          <div id="inline-timer-digits" class="inline-timer-digits">00:30</div>
+          <button class="t-chip active" data-tsec="30">30s</button>
+          <button class="t-chip" data-tsec="60">60s</button>
+          <button id="btn-timer-toggle" class="t-chip start-btn">▶ Chạy</button>
+          <button id="btn-timer-reset" class="t-chip" title="Đặt lại đồng hồ">🔄</button>
+        </div>
+      </div>
+
+      <!-- Dải trạng thái -->
+      <div class="status-strip">
+        <div id="status-hint" class="status-hint">👉 Bước 1: Bấm hoặc kéo "Ống nghiệm sạch" bên phải vào giá để bắt đầu!</div>
+        <div class="tip-pill">💡 Hỗ trợ kéo-thả &amp; bấm chọn</div>
+      </div>
+
+      <!-- Khung Thử thách Thám tử (3 mẫu A, B, C) -->
+      <div id="detective-panel" class="detective-panel hidden">
+        <div class="det-top">
+          <div class="det-title">🕵️‍♂️ Đã nạp 3 ống mẫu ẩn A, B, C (Zn²⁺ hoặc Al³⁺). Hãy thử phản ứng và chọn kết luận:</div>
+          <div class="det-scoreboard">
+            <span id="det-score-badge" class="score-badge">⭐ Điểm: 0</span>
+            <span id="det-round-badge" class="score-badge rounds">🏆 Lượt đúng: 0/0</span>
+          </div>
+        </div>
+
+        <div class="det-answers-row">
+          <div class="det-select-card" id="ans-card-0">
+            <label for="ans-0">Mẫu A:</label>
+            <select id="ans-0" class="det-select">
+              <option value="">-- Chọn --</option>
+              <option value="Zn">Ion Zn²⁺</option>
+              <option value="Al">Ion Al³⁺</option>
+            </select>
+          </div>
+          <div class="det-select-card" id="ans-card-1">
+            <label for="ans-1">Mẫu B:</label>
+            <select id="ans-1" class="det-select">
+              <option value="">-- Chọn --</option>
+              <option value="Zn">Ion Zn²⁺</option>
+              <option value="Al">Ion Al³⁺</option>
+            </select>
+          </div>
+          <div class="det-select-card" id="ans-card-2">
+            <label for="ans-2">Mẫu C:</label>
+            <select id="ans-2" class="det-select">
+              <option value="">-- Chọn --</option>
+              <option value="Zn">Ion Zn²⁺</option>
+              <option value="Al">Ion Al³⁺</option>
+            </select>
+          </div>
+          <div class="det-actions">
+            <button id="btn-grade" class="btn-grade">✅ Chấm điểm</button>
+            <button id="btn-new-round" class="btn-new-round">🎲 Lượt mới</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bàn thí nghiệm 3 ống nghiệm -->
+      <div class="bench-stage">
+        <div id="rack-wood-top" class="rack-wood-top hidden"></div>
+        <div id="rack-wood-bottom" class="rack-wood-bottom hidden"></div>
+        <div id="rack-grid" class="rack-grid"></div>
+      </div>
+
+      <!-- Khung Nhật ký thí nghiệm -->
+      <div class="log-panel">
+        <div class="panel-head">
+          <div class="panel-title">📋 Nhật Ký Thí Nghiệm &amp; Phương Trình Ion</div>
+          <button id="btn-clear-log" style="border:1.5px solid #93c5fd; background:#fff; color:#0369a1; padding:3px 10px; border-radius:8px; font-size:0.78rem; font-weight:800; cursor:pointer;">Xóa nhật ký</button>
+        </div>
+        <div id="latest-log" class="latest-log chem">
+          <div class="log-main">💡 Chào mừng đến Phòng Thí Nghiệm Ảo Cation Nhóm III (Zn<sup>2+</sup>, Al<sup>3+</sup>)!</div>
+          <div style="font-size:0.85rem; color:#475569; font-weight:600;">
+            Hãy kéo hoặc bấm <strong>Ống nghiệm sạch</strong> bên phải vào giữa, sau đó thử <strong>NaOH 2N</strong> (từ từ đến dư), <strong>Montequi</strong>, <strong>Aluminon</strong>, <strong>NH<sub>3</sub> + NH<sub>4</sub>Cl</strong> hoặc <strong>Na<sub>2</sub>CO<sub>3</sub></strong>!
+          </div>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CỘT PHẢI: KỆ DỤNG CỤ ==================== -->
+    <aside class="panel">
+      <div class="panel-head">
+        <div class="panel-title">🧰 Kệ Dụng Cụ</div>
+      </div>
+      <div class="panel-body">
+        <div class="tool-list">
+          <div class="draggable-item tool-item featured-tube" data-drag-type="tool" data-drag-id="newTube">
+            <div class="tool-icon">🧪</div>
+            <div>
+              <div class="tool-name">Ống nghiệm sạch</div>
+              <div class="tool-desc">Kéo vào ô trống hoặc bấm thêm</div>
+            </div>
+          </div>
+
+          <div class="draggable-item tool-item" data-drag-type="tool" data-drag-id="shake">
+            <div class="tool-icon">👋</div>
+            <div>
+              <div class="tool-name">Lắc ống nghiệm</div>
+              <div class="tool-desc">Trộn đều dung dịch trong ống</div>
+            </div>
+          </div>
+
+          <div class="draggable-item tool-item" data-drag-type="tool" data-drag-id="centrifuge">
+            <div class="tool-icon">🌀</div>
+            <div>
+              <div class="tool-name">Máy ly tâm mini</div>
+              <div class="tool-desc">Quay rung nén chặt lớp tủa</div>
+            </div>
+          </div>
+
+          <div class="draggable-item tool-item" data-drag-type="tool" data-drag-id="wash">
+            <div class="tool-icon">🚿</div>
+            <div>
+              <div class="tool-name">Vòi rửa</div>
+              <div class="tool-desc">Làm sạch ống đang chọn</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-box chem">
+          <strong>🧪 Mẹo nhanh Nhóm III:</strong><br>
+          • <strong>NaOH 2N</strong>: Nhỏ vài giọt → tủa <strong>trắng keo</strong>; gạt sang <strong>🌊 Cho dư</strong> → <strong>tan hoàn toàn</strong>!<br>
+          • Tìm <strong>Zn<sup>2+</sup> trước</strong>: + CH<sub>3</sub>COOH + Montequi → tủa <strong>tím sim</strong>.<br>
+          • Tìm <strong>Al<sup>3+</sup> sau</strong>: + Na<sub>2</sub>CO<sub>3</sub> → tủa trắng kèm <strong>sủi bọt CO<sub>2</sub>↑</strong>.
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ========================================================================
+       MODAL 0: KHỞI ĐỘNG 5 CÂU (ỨNG DỤNG Al3+, Zn2+ TRONG THỰC TẾ & Y DƯỢC)
+       ======================================================================== -->
+  <div id="warmup-modal" class="modal-backdrop hidden">
+    <div class="modal-card warmup-modal-card chem">
+      <div class="modal-head">
+        <h2 class="modal-title">🎯 KHỞI ĐỘNG: ỨNG DỤNG CỦA Al<sup>3+</sup> &amp; Zn<sup>2+</sup> TRONG ĐỜI SỐNG – Y DƯỢC</h2>
+        <button class="modal-close" id="close-warmup">✕</button>
+      </div>
+
+      <!-- Thanh điều khiển học sinh + đồng hồ nhanh ngay trong Modal Khởi động -->
+      <div class="warmup-top-bar">
+        <div class="warmup-student-group">
+          <div id="warmup-student-pill" class="student-pill">
+            <span>🙋 Trả lời:</span>
+            <strong id="warmup-student-name">Chưa quay tên</strong>
+            <span id="warmup-student-pts" class="student-pts-tag hidden">+0đ</span>
+          </div>
+          <button id="btn-warmup-wheel" class="cb-btn cb-btn-wheel">🎡 Quay tên trả lời</button>
+          <button id="btn-warmup-plus" class="cb-btn cb-btn-plus" disabled>⭐ +1 điểm</button>
+        </div>
+
+        <div class="warmup-timer-group">
+          <div id="warmup-timer-digits" class="warmup-timer-digits">00:15</div>
+          <button id="btn-warmup-15s" class="t-chip active">⏱️ 15s</button>
+          <button id="btn-warmup-30s" class="t-chip">⏱️ 30s</button>
+        </div>
+      </div>
+
+      <!-- Thanh chuyển câu 1/5 -> 5/5 -->
+      <div class="warmup-progress-row">
+        <span id="warmup-counter" class="warmup-badge">Câu 1 / 5</span>
+        <div class="warmup-nav-btns">
+          <button id="btn-warmup-prev" class="t-chip">◀ Câu trước</button>
+          <button id="btn-warmup-next" class="t-chip">Câu sau ▶</button>
+        </div>
+      </div>
+
+      <!-- Nội dung câu hỏi -->
+      <div class="warmup-question-box">
+        <div id="warmup-q-title" class="warmup-q-title"></div>
+        <div id="warmup-q-text" class="warmup-q-text"></div>
+      </div>
+
+      <!-- 4 đáp án A, B, C, D gắn icon ngón tay 1-2-3-4 -->
+      <div id="warmup-options" class="warmup-options"></div>
+
+      <!-- Lời bình nhanh của Giảng viên -->
+      <div id="warmup-feedback" class="warmup-feedback hidden"></div>
+
+      <!-- Footer -->
+      <div class="warmup-footer">
+        <span style="font-size:0.84rem; font-weight:700; color:#475569;">💡 Mẹo: Cả lớp giơ 1–2–3–4 ngón tay chọn đáp án A–B–C–D trước khi bấm chốt!</span>
+        <button id="btn-warmup-enter-lab" class="btn-enter-lab">🧪 Vào Phòng Thí Nghiệm ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: VÒNG QUAY NGẪU NHIÊN LỚP TC.CNTP-DP.2A1
+       ======================================================================== -->
+  <div id="wheel-modal" class="modal-backdrop hidden">
+    <div class="modal-card wheel-modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title">🎡 VÒNG QUAY NGẪU NHIÊN – LỚP TC.CNTP-DP.2A1</h2>
+        <button class="modal-close" id="close-wheel">✕</button>
+      </div>
+
+      <div class="wheel-modal-grid">
+        <div class="wheel-left-col">
+          <div class="wheel-stage">
+            <canvas id="wheel-canvas"></canvas>
+            <svg id="wheel-pointer" class="wheel-pointer" viewBox="0 0 54 44" aria-hidden="true">
+              <polygon points="0,22 42,4 36,22 42,40" fill="#dc2626" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="42" cy="22" r="8" fill="#991b1b" stroke="#ffffff" stroke-width="2.5"/>
+            </svg>
+            <button id="btn-wheel-center" class="center-spin-btn">QUAY</button>
+          </div>
+
+          <button id="btn-wheel-spin" class="btn-spin-big">🎡 QUAY NGẪU NHIÊN</button>
+
+          <div id="winner-result-box" class="winner-result-box hidden">
+            <div id="winner-result-title" class="winner-result-title">🎉 CHÚC MỪNG HỌC SINH ĐƯỢC CHỌN (STT 01)</div>
+            <div id="winner-result-name" class="winner-result-name">Đỗ Quỳnh Anh</div>
+            <div class="winner-actions-grid">
+              <button id="btn-w-30s" class="w-act-btn w-act-30">⏱️ Lên thực hành (30s)</button>
+              <button id="btn-w-60s" class="w-act-btn w-act-60">⏱️ Lên thực hành (60s)</button>
+              <button id="btn-w-remove" class="w-act-btn w-act-remove">🚫 Loại tên này khỏi vòng quay</button>
+              <button id="btn-w-keep" class="w-act-btn w-act-keep">✅ Giữ lại &amp; Quay tiếp</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wheel-right-col">
+          <div class="wheel-stats-bar">
+            <span id="wheel-remain-pill" class="wheel-remain-pill">Còn lại: 30/30 HS</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btn-wheel-restore" class="wheel-mini-btn">🔄 Khôi phục đủ 30 bạn</button>
+              <button id="btn-toggle-edit" class="wheel-mini-btn">✏️ Chỉnh sửa danh sách</button>
+            </div>
+          </div>
+
+          <div id="edit-class-box" class="edit-class-box hidden">
+            <div style="font-size:0.82rem; font-weight:800; color:#0c4a6e;">Dán danh sách lớp (mỗi dòng 1 học sinh):</div>
+            <textarea id="edit-class-area" class="edit-class-area"></textarea>
+            <div style="display:flex; gap:6px; justify-content:space-between; flex-wrap:wrap;">
+              <button id="btn-edit-default" class="wheel-mini-btn">📋 Nạp mặc định TC.CNTP-DP.2A1</button>
+              <div style="display:flex; gap:6px;">
+                <button id="btn-edit-cancel" class="wheel-mini-btn">Đóng</button>
+                <button id="btn-edit-save" class="wheel-mini-btn" style="background:#0284c7; color:#fff; border-color:#0284c7;">💾 Lưu danh sách</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="called-list-box">
+            <div class="called-list-head">
+              <span>📋 Lịch sử đã gọi (<span id="called-count">0</span>)</span>
+              <span style="font-weight:700; font-size:0.75rem;">Chấm điểm nhanh</span>
+            </div>
+            <div id="called-list-scroll" class="called-list-scroll"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: SƠ ĐỒ 3 – XÁC ĐỊNH CATION NHÓM I, II, III (TRANG 22 GIÁO TRÌNH)
+       ======================================================================== -->
+  <div id="chart-modal" class="modal-backdrop hidden">
+    <div class="modal-card chem">
+      <div class="modal-head">
+        <h2 class="modal-title">🗺️ SƠ ĐỒ 3: XÁC ĐỊNH CATION NHÓM I, II, III TRONG DD GỐC (Trang 22)</h2>
+        <button class="modal-close" id="close-chart">✕</button>
+      </div>
+
+      <div class="fc-wrap">
+        <div class="fc-row">
+          <div class="fc-step-box">DDG + HCl 2N</div>
+          <span class="fc-arrow-right">➔</span>
+          <div class="fc-branch-result">
+            <strong>Có tủa trắng ↓</strong> → <strong>Cation Nhóm I</strong> (+ NH<sub>3</sub> dư: tan → Ag<sup>+</sup>; không tan → Pb<sup>2+</sup>; xám đen → Hg<sub>2</sub><sup>2+</sup>)
+          </div>
+        </div>
+
+        <div class="fc-arrow-down">⬇️ Không tủa (Loại Nhóm I)</div>
+
+        <div class="fc-row">
+          <div class="fc-step-box">DDG + H<sub>2</sub>SO<sub>4</sub> 2N (+ cồn 70°)</div>
+          <span class="fc-arrow-right">➔</span>
+          <div class="fc-branch-result">
+            <strong>Có tủa trắng ↓</strong> → <strong>Cation Nhóm II</strong> (tủa ngay → Ba<sup>2+</sup>; thêm cồn 70° mới tủa → Ca<sup>2+</sup>)
+          </div>
+        </div>
+
+        <div class="fc-arrow-down">⬇️ Không tủa (Loại Nhóm II)</div>
+
+        <div class="fc-row">
+          <div class="fc-step-box" style="background:#fef3c7; border-color:#f59e0b; color:#78350f;">DDG + NaOH 2N dư</div>
+          <span class="fc-arrow-right">➔</span>
+          <div class="fc-branch-result" style="background:#ffffff; border-color:#f59e0b;">
+            <strong>Có tủa trắng keo, sau đó TAN trong NaOH 2N dư</strong> → <strong>Cation Nhóm III</strong>
+            <div class="fc-sub-grid">
+              <div class="fc-sub-card zn">
+                <strong>1️⃣ Tìm Zn<sup>2+</sup> trước:</strong><br>
+                • + CH<sub>3</sub>COOH + Montequi (A+B) → <strong>tủa tím sim</strong>.<br>
+                • + H<sub>2</sub>S / (NH<sub>4</sub>)<sub>2</sub>S → <strong>tủa trắng ZnS↓</strong> (không tan CH<sub>3</sub>COOH, tan HCl).
+              </div>
+              <div class="fc-sub-card al">
+                <strong>2️⃣ Tìm Al<sup>3+</sup> sau:</strong><br>
+                • + Aluminon → <strong>tủa nâu sẫm</strong>.<br>
+                • + (NH<sub>3</sub> + NH<sub>4</sub>Cl) → <strong>tủa trắng keo Al(OH)<sub>3</sub>↓</strong> (tan trong NaOH, HCl).<br>
+                • + Na<sub>2</sub>CO<sub>3</sub> → <strong>tủa trắng + khí CO<sub>2</sub>↑</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: KẾT QUẢ CHẤM ĐIỂM THỬ THÁCH THÁM TỬ
+       ======================================================================== -->
+  <div id="grade-modal" class="modal-backdrop hidden">
+    <div class="modal-card chem" style="max-width:520px; text-align:center;">
+      <div id="grade-icon" style="font-size:3.2rem; margin-bottom:6px;">🏆</div>
+      <h2 id="grade-title" style="font-size:1.35rem; font-weight:900; margin-bottom:10px;">KẾT QUẢ CHẤM ĐIỂM</h2>
+      <div id="grade-body" style="text-align:left; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px 14px; font-size:0.92rem; margin-bottom:16px; line-height:1.6;"></div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button id="btn-grade-close" class="h-btn" style="background:#f1f5f9; color:#0f172a; border-color:#cbd5e1;">Đóng xem lại</button>
+        <button id="btn-grade-next" class="btn-new-round" style="padding:9px 18px; font-size:0.92rem;">🎲 Chơi lượt mới</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       1. DANH MỤC HÓA CHẤT CATION NHÓM III (CHUẨN GIÁO TRÌNH BÀI 4)
+       ======================================================================== */
+    const CHEMICALS = {
+      // Nhóm 1: Dung dịch gốc
+      Zn:       { id: 'Zn',       group: 1, isCation: true,  formula: 'Zn<sup>2+</sup>',                    plain: 'Zn²⁺',           name: 'Dung dịch Zn²⁺ (không màu)',        liquid: 'rgba(186, 230, 253, 0.42)', drop: '#7dd3fc' },
+      Al:       { id: 'Al',       group: 1, isCation: true,  formula: 'Al<sup>3+</sup>',                    plain: 'Al³⁺',           name: 'Dung dịch Al³⁺ (không màu)',        liquid: 'rgba(186, 230, 253, 0.42)', drop: '#7dd3fc' },
+
+      // Nhóm 2: Thuốc thử nhóm & Môi trường
+      NaOH:     { id: 'NaOH',     group: 2, isCation: false, formula: 'NaOH 2N',                            plain: 'NaOH 2N',        name: 'Natri hydroxyd 2N',                 tag: 'TT Nhóm III', liquid: 'rgba(226, 232, 240, 0.65)', drop: '#94a3b8' },
+      CH3COOH:  { id: 'CH3COOH',  group: 2, isCation: false, formula: 'CH<sub>3</sub>COOH',                 plain: 'CH₃COOH',        name: 'Acid acetic (môi trường)',          tag: 'Môi trường',  liquid: 'rgba(241, 245, 249, 0.62)', drop: '#94a3b8' },
+
+      // Nhóm 3: Thuốc thử khẳng định & Kiểm chứng
+      Montequi: { id: 'Montequi', group: 3, isCation: false, formula: 'Montequi (A+B)',                     plain: 'Montequi (A+B)', name: 'TT Montequi A & B',                 tag: 'Tìm Zn²⁺', tagClass: 'zn', liquid: 'rgba(191, 219, 254, 0.65)', drop: '#60a5fa' },
+      Sulfide:  { id: 'Sulfide',  group: 3, isCation: false, formula: '(NH<sub>4</sub>)<sub>2</sub>S / H<sub>2</sub>S', plain: '(NH₄)₂S / H₂S', name: 'Amoni sulfur / Hydrosulfur', tag: 'Tìm Zn²⁺', tagClass: 'zn', liquid: '#fef9c3', drop: '#fde047' },
+      Aluminon: { id: 'Aluminon', group: 3, isCation: false, formula: 'Aluminon',                           plain: 'Aluminon',       name: 'Acid aurin tricarboxylic',          tag: 'Tìm Al³⁺', tagClass: 'al', liquid: '#fdba74', drop: '#f97316' },
+      NH3Mix:   { id: 'NH3Mix',   group: 3, isCation: false, formula: 'NH<sub>3</sub> + NH<sub>4</sub>Cl',  plain: 'NH₃ + NH₄Cl',    name: 'Hỗn hợp ammoniac + amoni clorid',   tag: 'Tìm Al³⁺', tagClass: 'al', liquid: 'rgba(224, 242, 254, 0.68)', drop: '#38bdf8' },
+      Na2CO3:   { id: 'Na2CO3',   group: 3, isCation: false, formula: 'Na<sub>2</sub>CO<sub>3</sub>',       plain: 'Na₂CO₃',         name: 'Natri carbonat',                    liquid: 'rgba(241, 245, 249, 0.72)', drop: '#cbd5e1' },
+      HCl:      { id: 'HCl',      group: 3, isCation: false, formula: 'HCl 2N',                             plain: 'HCl 2N',         name: 'Acid hydrocloric 2N',               liquid: 'rgba(226, 232, 240, 0.65)', drop: '#94a3b8' }
+    };
+
+    const TOOLS_META = {
+      newTube:    { icon: '🧪', label: 'Ống nghiệm sạch' },
+      shake:      { icon: '👋', label: 'Lắc ống nghiệm' },
+      centrifuge: { icon: '🌀', label: 'Máy ly tâm mini' },
+      wash:       { icon: '🚿', label: 'Vòi rửa' }
+    };
+
+    /* ========================================================================
+       2. HỆ THỐNG ÂM THANH WEB AUDIO API DÙNG CHUNG (100% OFFLINE)
+       ======================================================================== */
+    let soundOn = true;
+    let audioCtx = null;
+
+    function getAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundOn) return;
+      try {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'drop') {
+          [0, 0.12].forEach(off => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(540, now + off);
+            osc.frequency.exponentialRampToValueAtTime(1060, now + off + 0.08);
+            g.gain.setValueAtTime(0.14, now + off);
+            g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.1);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now + off); osc.stop(now + off + 0.11);
+          });
+        } else if (type === 'precip') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(720, now);
+          osc.frequency.exponentialRampToValueAtTime(1180, now + 0.15);
+          g.gain.setValueAtTime(0.15, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.26);
+        } else if (type === 'fizz') {
+          for (let i = 0; i < 10; i++) {
+            const t = now + i * 0.11;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(900 + Math.random() * 700, t);
+            osc.frequency.exponentialRampToValueAtTime(1800, t + 0.06);
+            g.gain.setValueAtTime(0.055, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.08);
+          }
+        } else if (type === 'shake') {
+          for (let i = 0; i < 4; i++) {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(240 + (i % 2) * 80, now + i * 0.11);
+            g.gain.setValueAtTime(0.09, now + i * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.09);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.1);
+          }
+        } else if (type === 'centrifuge') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(125, now);
+          osc.frequency.exponentialRampToValueAtTime(430, now + 0.7);
+          osc.frequency.exponentialRampToValueAtTime(135, now + 1.5);
+          g.gain.setValueAtTime(0.055, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 1.6);
+        } else if (type === 'tick') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(920, now);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.03);
+          g.gain.setValueAtTime(0.14, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.04);
+        } else if (type === 'beep') {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          g.gain.setValueAtTime(0.18, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.15);
+        } else if (type === 'bell') {
+          [0, 0.22, 0.44].forEach(offset => {
+            const t = now + offset;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(1174.66, t);
+            osc.frequency.exponentialRampToValueAtTime(880, t + 0.18);
+            g.gain.setValueAtTime(0.24, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.24);
+          });
+        } else if (type === 'win' || type === 'wrong') {
+          const notes = type === 'win' ? [523.25, 659.25, 783.99, 1046.5] : [260, 190];
+          notes.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = type === 'win' ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(f, now + idx * 0.1);
+            g.gain.setValueAtTime(0.16, now + idx * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.25);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now + idx * 0.1); osc.stop(now + idx * 0.1 + 0.27);
+          });
+        }
+      } catch (e) {}
+    }
+
+    /* ========================================================================
+       3. TRẠNG THÁI PHÒNG THÍ NGHIỆM & CẤU TRÚC ỐNG NGHIỆM
+       ======================================================================== */
+    function createTube(presetCation = null, mysteryLabel = null) {
+      const hasPreset = Boolean(presetCation);
+      return {
+        cation: presetCation,                 // 'Zn' | 'Al' | null
+        mysteryLabel: mysteryLabel,           // 'Mẫu A' | 'Mẫu B' | 'Mẫu C' | null
+        reagents: new Set(),
+        reagentCounts: {},                    // Đếm số lần nhỏ từng thuốc thử (đặc biệt cho NaOH)
+        naohExcess: false,                    // Đánh dấu NaOH đã ở trạng thái dư
+        addedOrder: hasPreset ? [mysteryLabel || CHEMICALS[presetCation].formula] : [],
+        volume: hasPreset ? 35 : 0,           // 0 -> 35 -> 55 -> 72 -> 85 (%)
+        liquidColor: 'rgba(186, 230, 253, 0.42)',
+        precipColor: 'transparent',
+        precipHeight: 0,
+        isGelatinous: false,
+        compacted: false,
+        bubblingCO2: false
+      };
+    }
+
+    const app = {
+      mode: 'open',               // 'open' | 'detective'
+      doseMode: 'few',            // 'few' | 'excess'
+      slots: [null, null, null],
+      activeSlot: -1,
+      mysteryIons: ['Zn', 'Al', 'Zn'],
+      roundGraded: false,
+      totalScore: 0,
+      roundsPlayed: 0,
+      roundsPerfect: 0,
+      history: []
+    };
+
+    /* ========================================================================
+       4. XỬ LÝ PHẢN ỨNG HÓA HỌC CATION NHÓM III (KHÔNG PHỤ THUỘC THỨ TỰ)
+       ======================================================================== */
+    function nextVolume(v) {
+      if (v === 0) return 35;
+      if (v < 55) return 55;
+      if (v < 72) return 72;
+      return 85;
+    }
+
+    function tubeDisplayName(slotIdx) {
+      const t = app.slots[slotIdx];
+      if (t && t.mysteryLabel) return `Ống ${t.mysteryLabel}`;
+      return `Ống ${slotIdx + 1}`;
+    }
+
+    function addChemicalToSlot(slotIdx, chemId) {
+      const tube = app.slots[slotIdx];
+      if (!tube) {
+        showToast('Hãy bấm hoặc kéo "Ống nghiệm sạch" bên phải vào giữa trước nhé!', 'warn');
+        return;
+      }
+      const chem = CHEMICALS[chemId];
+      if (!chem) return;
+
+      if (chem.isCation && tube.cation && tube.cation !== chemId) {
+        showToast(`${tubeDisplayName(slotIdx)} đã có dung dịch gốc khác. Hãy rửa ống hoặc lấy ống mới nhé!`, 'warn');
+        return;
+      }
+
+      playSound('drop');
+      triggerPipette(slotIdx, chem.drop);
+
+      tube.volume = nextVolume(tube.volume);
+      tube.compacted = false;
+      tube.bubblingCO2 = false;
+
+      if (chem.isCation) {
+        tube.cation = chemId;
+        if (!tube.addedOrder.includes(chem.formula)) tube.addedOrder.push(chem.formula);
+      } else {
+        tube.reagents.add(chemId);
+        tube.reagentCounts[chemId] = (tube.reagentCounts[chemId] || 0) + 1;
+        if (chemId === 'NaOH' && (app.doseMode === 'excess' || tube.reagentCounts.NaOH >= 2)) {
+          tube.naohExcess = true;
+        }
+        const displayLabel = (chemId === 'NaOH' && tube.naohExcess) ? 'NaOH 2N dư' : chem.formula;
+        if (!tube.addedOrder.includes(displayLabel)) {
+          tube.addedOrder.push(displayLabel);
+        }
+      }
+
+      setTimeout(() => evaluateReaction(slotIdx, chemId), 260);
+    }
+
+    function evaluateReaction(slotIdx, lastChemId) {
+      const tube = app.slots[slotIdx];
+      if (!tube) return;
+
+      const c = tube.cation;
+      const r = tube.reagents;
+      const hideId = app.mode === 'detective' && !app.roundGraded;
+      const tName = tubeDisplayName(slotIdx);
+
+      // Trường hợp 1: Mới chỉ có dung dịch gốc
+      if (c && r.size === 0) {
+        tube.liquidColor = 'rgba(186, 230, 253, 0.42)';
+        tube.precipHeight = 0;
+        tube.isGelatinous = false;
+        const label = hideId ? tube.mysteryLabel : CHEMICALS[c].formula;
+        logEvent(
+          `${tName}: Đã lấy dung dịch ${label} (trong suốt, không màu).`,
+          'Hãy nhỏ thêm thuốc thử (VD: NaOH 2N, Montequi, Aluminon, NH₃ + NH₄Cl, Na₂CO₃...) để nhận biết!'
+        );
+        renderRack();
+        return;
+      }
+
+      // Trường hợp 2: Mới chỉ có thuốc thử, chưa có cation gốc
+      if (!c) {
+        tube.liquidColor = CHEMICALS[lastChemId].liquid;
+        logEvent(
+          `${tName}: Đã cho ${CHEMICALS[lastChemId].formula} vào ống nghiệm.`,
+          'Hãy cho thêm dung dịch gốc (Zn²⁺ hoặc Al³⁺) để quan sát hiện tượng!'
+        );
+        renderRack();
+        return;
+      }
+
+      // ======================================================================
+      // ĐÃ CÓ CẢ CATION GỐC VÀ THUỐC THỬ -> PHÂN TÍCH PHẢN ỨNG BÀI 4
+      // ======================================================================
+      let res = null;
+
+      // ---------- A. HỆ PHẢN ỨNG MONTEQUI (A+B) – KHẲNG ĐỊNH Zn²⁺ ----------
+      if (r.has('Montequi')) {
+        if (c === 'Zn') {
+          if (r.has('CH3COOH')) {
+            res = {
+              liquid: 'rgba(233, 213, 255, 0.56)',
+              precip: '#6b21a8', pHeight: 30, grain: '#7e22ce',
+              gel: false, sound: 'precip',
+              open: '🟣 Xuất hiện kết tủa MÀU TÍM SIM rất đặc trưng của ion Zn²⁺ với thuốc thử Montequi (A+B) trong môi trường acid acetic!',
+              myst: '🟣 Xuất hiện kết tủa MÀU TÍM SIM rất đặc trưng trong môi trường CH₃COOH!',
+              eq: 'Zn²⁺ + Montequi (A+B) ──(CH₃COOH)──→ Kết tủa màu tím sim'
+            };
+          } else {
+            res = {
+              liquid: 'rgba(191, 219, 254, 0.48)',
+              precip: 'transparent', pHeight: 0, gel: false,
+              open: '💧 Chưa xuất hiện kết tủa tím sim (thiếu môi trường acid acetic).',
+              myst: '💧 Chưa thấy kết tủa tím sim rõ rệt.',
+              warn: '💡 Phản ứng Montequi cần môi trường acid acetic! Hãy thêm CH₃COOH để xuất hiện kết tủa màu tím sim.',
+              eq: 'Cần thêm CH₃COOH để tạo môi trường acid'
+            };
+          }
+        } else if (c === 'Al') {
+          res = {
+            liquid: 'rgba(191, 219, 254, 0.45)',
+            precip: 'transparent', pHeight: 0, gel: false,
+            open: '💧 KHÔNG có kết tủa tím sim (Al³⁺ không cho phản ứng với thuốc thử Montequi).',
+            myst: '💧 KHÔNG có kết tủa tím sim! Dung dịch chỉ hơi xanh nhạt / trong suốt.',
+            eq: 'Al³⁺ + Montequi (A+B) → Không tạo kết tủa tím sim'
+          };
+        }
+      }
+
+      // ---------- B. HỆ PHẢN ỨNG (NH4)2S / H2S – KHẲNG ĐỊNH Zn²⁺ ----------
+      else if (r.has('Sulfide')) {
+        if (c === 'Zn') {
+          if (r.has('HCl')) {
+            res = {
+              liquid: 'rgba(186, 230, 253, 0.36)',
+              precip: 'transparent', pHeight: 0, gel: false,
+              open: '✨ Kết tủa trắng ZnS đã TAN HOÀN TOÀN trong dung dịch HCl 2N thành dung dịch trong suốt!',
+              myst: '✨ Kết tủa trắng đã TAN HOÀN TOÀN trong HCl 2N!',
+              eq: 'ZnS↓ (trắng) + 2HCl → Zn²⁺ + H₂S↑ + 2Cl⁻ (Tan hoàn toàn)'
+            };
+          } else if (r.has('CH3COOH')) {
+            res = {
+              liquid: 'rgba(226, 232, 240, 0.56)',
+              precip: '#ffffff', pHeight: 28, gel: false,
+              open: '⚪ Kết tủa trắng ZnS KHÔNG TAN trong dung dịch CH₃COOH! (Thử thêm HCl 2N để hòa tan tủa).',
+              myst: '⚪ Kết tủa trắng VẪN KHÔNG TAN trong CH₃COOH! (Thử thêm HCl 2N để kiểm chứng).',
+              eq: 'ZnS↓ (trắng) + CH₃COOH → Không tan'
+            };
+          } else {
+            res = {
+              liquid: 'rgba(226, 232, 240, 0.56)',
+              precip: '#ffffff', pHeight: 28, grain: '#ffffff',
+              gel: false, sound: 'precip',
+              open: '⚪ Xuất hiện kết tủa TRẮNG ZnS↓ dưới đáy ống nghiệm! (Không tan trong CH₃COOH, tan trong HCl 2N).',
+              myst: '⚪ Xuất hiện kết tủa TRẮNG lắng xuống đáy với (NH₄)₂S / H₂S!',
+              eq: 'Zn²⁺ + H₂S → ZnS↓ (trắng) + 2H⁺  |  Zn²⁺ + (NH₄)₂S → ZnS↓ (trắng) + 2NH₄⁺'
+            };
+          }
+        } else if (c === 'Al') {
+          res = {
+            liquid: 'rgba(241, 245, 249, 0.44)',
+            precip: 'transparent', pHeight: 0, gel: false,
+            open: '💧 Không tạo kết tủa ZnS (Al³⁺ không tạo kết tủa sulfur bền đặc trưng như Zn²⁺).',
+            myst: '💧 Không có kết tủa trắng ZnS đặc trưng.',
+            eq: 'Al³⁺ không tạo kết tủa sulfur đặc trưng'
+          };
+        }
+      }
+
+      // ---------- C. HỆ PHẢN ỨNG ALUMINON – KHẲNG ĐỊNH Al³⁺ (CÓ CẢNH BÁO Zn²⁺) ----------
+      else if (r.has('Aluminon')) {
+        if (c === 'Al') {
+          res = {
+            liquid: 'rgba(254, 215, 170, 0.56)',
+            precip: '#7c2d12', pHeight: 30, grain: '#9a3412',
+            gel: false, sound: 'precip',
+            open: '🟤 Xuất hiện kết tủa MÀU NÂU SẪM rất nhạy của Al³⁺ với thuốc thử Aluminon!',
+            myst: '🟤 Xuất hiện kết tủa MÀU NÂU SẪM với thuốc thử Aluminon!',
+            warn: '💡 Lưu ý: Phản ứng Aluminon rất nhạy nhưng cả Zn²⁺ cũng cho kết quả tương tự → Hãy chắc chắn đã loại trừ Zn²⁺ trước!',
+            eq: 'Al³⁺ + Aluminon → Kết tủa màu nâu sẫm'
+          };
+        } else if (c === 'Zn') {
+          res = {
+            liquid: 'rgba(254, 215, 170, 0.56)',
+            precip: '#7c2d12', pHeight: 30, grain: '#9a3412',
+            gel: false, sound: 'precip',
+            open: '🟤 Xuất hiện kết tủa MÀU NÂU SẪM với Aluminon!',
+            myst: '🟤 Xuất hiện kết tủa MÀU NÂU SẪM với Aluminon!',
+            warn: '⚠️ Cảnh báo: Ion Zn²⁺ cũng cho kết tủa nâu sẫm với Aluminon giống Al³⁺! Để tránh nhầm lẫn, phải xác định Zn²⁺ trước rồi mới tìm Al³⁺.',
+            eq: 'Zn²⁺ + Aluminon → Kết tủa nâu sẫm (dễ gây nhầm lẫn với Al³⁺!)'
+          };
+        }
+      }
+
+      // ---------- D. HỆ PHẢN ỨNG HỖN HỢP NH3 + NH4Cl – KHẲNG ĐỊNH Al³⁺ ----------
+      else if (r.has('NH3Mix')) {
+        if (c === 'Al') {
+          if (r.has('NaOH') || r.has('HCl')) {
+            const solvent = r.has('HCl') ? 'HCl 2N' : 'NaOH 2N';
+            res = {
+              liquid: 'rgba(186, 230, 253, 0.36)',
+              precip: 'transparent', pHeight: 0, gel: false,
+              open: `✨ Kết tủa trắng keo Al(OH)₃ đã TAN HOÀN TOÀN trong ${solvent}!`,
+              myst: `✨ Kết tủa trắng keo đã TAN HOÀN TOÀN trong ${solvent}!`,
+              eq: r.has('HCl')
+                ? 'Al(OH)₃↓ + 3HCl → Al³⁺ + 3Cl⁻ + 3H₂O'
+                : 'Al(OH)₃↓ + Na⁺ + OH⁻ → Na⁺ + AlO₂⁻ + H₂O'
+            };
+          } else {
+            res = {
+              liquid: 'rgba(226, 232, 240, 0.52)',
+              precip: '#ffffff', pHeight: 32, grain: '#ffffff',
+              gel: true, sound: 'precip',
+              open: '☁️ Xuất hiện kết tủa TRẮNG KEO Al(OH)₃↓ không tan trong NH₄Cl! (Thử thêm NaOH 2N hoặc HCl 2N để thấy tủa tan).',
+              myst: '☁️ Xuất hiện kết tủa TRẮNG KEO bền trong hỗn hợp NH₃ + NH₄Cl!',
+              eq: 'Al³⁺ + 3NH₃ + 3H₂O → Al(OH)₃↓ (trắng, keo) + 3NH₄⁺'
+            };
+          }
+        } else if (c === 'Zn') {
+          res = {
+            liquid: 'rgba(186, 230, 253, 0.38)',
+            precip: 'transparent', pHeight: 0, gel: false,
+            open: '💧 KHÔNG có kết tủa bền! (Zn²⁺ tạo phức tan [Zn(NH₃)₄]²⁺ trong môi trường NH₃ + NH₄Cl).',
+            myst: '💧 KHÔNG có kết tủa bền! Dung dịch vẫn trong suốt trong hỗn hợp NH₃ + NH₄Cl.',
+            eq: 'Zn²⁺ + 4NH₃ → [Zn(NH₃)₄]²⁺ (tan)'
+          };
+        }
+      }
+
+      // ---------- E. HỆ PHẢN ỨNG Na2CO3 – PHÂN BIỆT SỦI BỌT KHÍ CO2 ----------
+      else if (r.has('Na2CO3')) {
+        if (c === 'Al') {
+          res = {
+            liquid: 'rgba(226, 232, 240, 0.56)',
+            precip: '#ffffff', pHeight: 28, grain: '#ffffff',
+            gel: true, bubblingCO2: true, sound: 'fizz',
+            open: '🫧⚪ Xuất hiện kết tủa TRẮNG Al(OH)₃↓ KÈM SỦI BỌT KHÍ CO₂↑ mạnh mẽ!',
+            myst: '🫧⚪ Xuất hiện kết tủa TRẮNG KÈM SỦI BỌT KHÍ CO₂↑ bay lên!',
+            eq: '2Al³⁺ + 3CO₃²⁻ + 3H₂O → 2Al(OH)₃↓ (trắng) + 3CO₂↑'
+          };
+        } else if (c === 'Zn') {
+          res = {
+            liquid: 'rgba(226, 232, 240, 0.56)',
+            precip: '#ffffff', pHeight: 28, grain: '#ffffff',
+            gel: false, bubblingCO2: false, sound: 'precip',
+            open: '⚪ Xuất hiện kết tủa TRẮNG ZnCO₃↓ (KHÔNG sủi bọt khí)!',
+            myst: '⚪ Xuất hiện kết tủa TRẮNG lắng xuống đáy (KHÔNG có bọt khí bay lên)!',
+            eq: 'Zn²⁺ + Na₂CO₃ → ZnCO₃↓ (trắng) + 2Na⁺'
+          };
+        }
+      }
+
+      // ---------- F. HỆ PHẢN ỨNG THUỐC THỬ NHÓM III: NaOH 2N (TỪ TỪ -> DƯ) ----------
+      else if (r.has('NaOH')) {
+        if (tube.naohExcess) {
+          res = {
+            liquid: 'rgba(186, 230, 253, 0.34)',
+            precip: 'transparent', pHeight: 0, gel: false,
+            open: c === 'Zn'
+              ? '✨ Với NaOH 2N DƯ: Kết tủa trắng keo Zn(OH)₂ TAN HOÀN TOÀN thành dung dịch trong suốt (do hydroxyd lưỡng tính)!'
+              : '✨ Với NaOH 2N DƯ: Kết tủa trắng keo Al(OH)₃ TAN HOÀN TOÀN thành dung dịch trong suốt (do hydroxyd lưỡng tính)!',
+            myst: '✨ Với NaOH 2N DƯ: Kết tủa trắng keo TAN HOÀN TOÀN tạo dung dịch trong suốt (đặc trưng của Cation Nhóm III lưỡng tính)!',
+            eq: c === 'Zn'
+              ? 'Zn(OH)₂↓ (trắng, keo) + 2Na⁺ + 2OH⁻ → 2Na⁺ + ZnO₂²⁻ + 2H₂O'
+              : 'Al(OH)₃↓ (trắng, keo) + Na⁺ + OH⁻ → Na⁺ + AlO₂⁻ + H₂O'
+          };
+        } else {
+          res = {
+            liquid: 'rgba(226, 232, 240, 0.52)',
+            precip: '#ffffff', pHeight: 32, grain: '#ffffff',
+            gel: true, sound: 'precip',
+            open: c === 'Zn'
+              ? '☁️ Xuất hiện kết tủa TRẮNG KEO Zn(OH)₂↓ (hydroxyd lưỡng tính)!'
+              : '☁️ Xuất hiện kết tủa TRẮNG KEO Al(OH)₃↓ (hydroxyd lưỡng tính)!',
+            myst: '☁️ Xuất hiện kết tủa TRẮNG KEO dưới đáy ống nghiệm!',
+            warn: '💡 Gợi ý: Chuyển công tắc sang "🌊 Cho dư" hoặc nhỏ thêm NaOH 2N lần thứ 2 để thấy tủa lưỡng tính tan ra!',
+            eq: c === 'Zn'
+              ? 'Zn²⁺ + 2NaOH → Zn(OH)₂↓ (trắng, keo) + 2Na⁺'
+              : 'Al³⁺ + 3NaOH → Al(OH)₃↓ (trắng, keo) + 3Na⁺'
+          };
+        }
+      }
+
+      // ---------- G. CHỈ CÓ HCl 2N HOẶC CH3COOH ĐƠN LẺ ----------
+      else if (r.has('HCl') && lastChemId === 'HCl') {
+        res = {
+          liquid: 'rgba(186, 230, 253, 0.4)',
+          precip: 'transparent', pHeight: 0, gel: false,
+          open: '💧 KHÔNG có kết tủa với HCl 2N (xác nhận không phải Cation Nhóm I).',
+          myst: '💧 KHÔNG có kết tủa với HCl 2N (loại Cation Nhóm I).',
+          eq: 'Cation Nhóm III không tạo kết tủa với HCl 2N'
+        };
+      } else if (r.has('CH3COOH') && lastChemId === 'CH3COOH') {
+        res = {
+          liquid: 'rgba(186, 230, 253, 0.4)',
+          precip: 'transparent', pHeight: 0, gel: false,
+          open: '💧 Đã tạo môi trường acid acetic (CH₃COOH). Hãy thêm Montequi (A+B) để thử tìm Zn²⁺!',
+          myst: '💧 Đã thêm CH₃COOH tạo môi trường acid. Hãy thêm Montequi (A+B) để kiểm tra!',
+          eq: 'Môi trường acid acetic chuẩn bị cho phản ứng Montequi'
+        };
+      } else {
+        res = {
+          liquid: 'rgba(186, 230, 253, 0.42)',
+          precip: 'transparent', pHeight: 0, gel: false,
+          open: `💧 Đã thêm ${CHEMICALS[lastChemId].formula}: Chưa có hiện tượng kết tủa.`,
+          myst: `💧 Đã thêm ${CHEMICALS[lastChemId].formula}: Chưa thấy hiện tượng rõ rệt.`,
+          eq: ''
+        };
+      }
+
+      tube.liquidColor = res.liquid;
+      tube.precipColor = res.precip;
+      tube.precipHeight = res.pHeight;
+      tube.isGelatinous = Boolean(res.gel);
+      tube.bubblingCO2 = Boolean(res.bubblingCO2);
+
+      if (res.sound) playSound(res.sound);
+      renderRack();
+      if (res.grain) spawnGrains(slotIdx, res.grain);
+
+      const mainText = `${tName}: ${hideId ? res.myst : res.open}`;
+      const eqText = hideId
+        ? '🕵️‍♂️ (Chế độ Thám tử: Phương trình ion đang tạm ẩn để bạn tự suy luận!)'
+        : (res.eq ? `PT: ${res.eq}` : '');
+      logEvent(mainText, eqText, res.warn || '');
+    }
+
+    /* ========================================================================
+       5. XỬ LÝ DỤNG CỤ (ỐNG NGHIỆM SẠCH, LẮC, LY TÂM, VÒI RỬA)
+       ======================================================================== */
+    function placeNewTube(preferredSlot = -1) {
+      if (app.mode === 'detective') {
+        showToast('Ở chế độ Thử thách Thám tử, 3 mẫu ẩn A, B, C đã nạp sẵn. Dùng Vòi rửa để làm sạch và thử lại mẫu!', 'info');
+        return;
+      }
+      let target = preferredSlot;
+      if (target === -1 || app.slots[target] !== null) {
+        target = app.slots.findIndex(s => s === null);
+      }
+      if (target === -1) {
+        showToast('Giá đã đủ 3 ống nghiệm! Hãy bấm "Rửa" hoặc "Bỏ ống" nếu muốn thêm ống mới.', 'warn');
+        return;
+      }
+      app.slots[target] = createTube();
+      app.activeSlot = target;
+      playSound('drop');
+      renderRack();
+      showToast(`Đã đặt Ống nghiệm sạch vào Vị trí ${target + 1}!`, 'success');
+    }
+
+    function applyToolToSlot(slotIdx, toolId) {
+      if (toolId === 'newTube') {
+        placeNewTube(slotIdx);
+        return;
+      }
+      const tube = app.slots[slotIdx];
+      if (!tube) {
+        showToast('Hãy bấm hoặc kéo "Ống nghiệm sạch" bên phải vào giữa trước nhé!', 'warn');
+        return;
+      }
+      const tName = tubeDisplayName(slotIdx);
+
+      if (toolId === 'wash') {
+        if (app.mode === 'detective' && tube.mysteryLabel) {
+          app.slots[slotIdx] = createTube(tube.cation, tube.mysteryLabel);
+          playSound('drop');
+          renderRack();
+          logEvent(`${tName}: Đã rửa sạch thuốc thử và nạp lại mẫu ${tube.mysteryLabel} ban đầu để thử thí nghiệm mới.`, '');
+          showToast(`Đã rửa và nạp lại ${tube.mysteryLabel}!`, 'info');
+        } else {
+          app.slots[slotIdx] = createTube();
+          playSound('drop');
+          renderRack();
+          logEvent(`${tName}: Đã rửa sạch ống nghiệm bằng vòi nước (ống rỗng).`, '');
+          showToast(`Đã rửa sạch ${tName}!`, 'info');
+        }
+        return;
+      }
+
+      if (toolId === 'shake') {
+        if (tube.volume === 0) {
+          showToast(`${tName} đang rỗng! Hãy cho hóa chất vào trước khi lắc.`, 'warn');
+          return;
+        }
+        playSound('shake');
+        tube.compacted = false;
+        const vis = document.getElementById(`tube-vis-${slotIdx}`);
+        if (vis) {
+          vis.classList.remove('shaking');
+          void vis.offsetWidth;
+          vis.classList.add('shaking');
+          setTimeout(() => vis.classList.remove('shaking'), 1050);
+        }
+        showToast(`Đã lắc kỹ ${tName}!`, 'info');
+        return;
+      }
+
+      if (toolId === 'centrifuge') {
+        if (tube.precipHeight === 0) {
+          showToast(`${tName} chưa có kết tủa để quay ly tâm!`, 'warn');
+          return;
+        }
+        playSound('centrifuge');
+        const vis = document.getElementById(`tube-vis-${slotIdx}`);
+        if (vis) vis.classList.add('centrifuging');
+        showToast(`🌀 Đang quay ly tâm ${tName}...`, 'info');
+        setTimeout(() => {
+          if (!app.slots[slotIdx]) return;
+          tube.compacted = true;
+          tube.precipHeight = Math.max(16, Math.round(tube.precipHeight * 0.65));
+          renderRack();
+          logEvent(`🌀 ${tName}: Đã quay ly tâm xong! Lớp kết tủa nén chặt sát đáy ống.`, '');
+        }, 1600);
+      }
+    }
+
+    /* ========================================================================
+       6. HIỆU ỨNG TRỰC QUAN & RENDER PHÒNG THÍ NGHIỆM
+       ======================================================================== */
+    function triggerPipette(slotIdx, dropColor) {
+      const pip = document.getElementById(`pip-${slotIdx}`);
+      if (!pip) return;
+      const dot = pip.querySelector('.pip-drop');
+      if (dot) dot.style.background = dropColor;
+      pip.classList.add('dropping');
+      setTimeout(() => pip.classList.remove('dropping'), 680);
+    }
+
+    function spawnGrains(slotIdx, color) {
+      const fx = document.getElementById(`fx-${slotIdx}`);
+      if (!fx) return;
+      for (let i = 0; i < 18; i++) {
+        const g = document.createElement('div');
+        g.className = 'precip-grain';
+        g.style.background = color;
+        g.style.left = `${8 + Math.random() * 46}px`;
+        g.style.top = `${48 + Math.random() * 28}px`;
+        g.style.animationDelay = `${Math.random() * 0.25}s`;
+        fx.appendChild(g);
+        setTimeout(() => g.remove(), 1200);
+      }
+    }
+
+    function renderChemicalShelf() {
+      const makeCard = (chem) => `
+        <div class="draggable-item chem-item" data-drag-type="chem" data-drag-id="${chem.id}">
+          <div class="bottle-mini">
+            <div class="b-cap"></div>
+            <div class="b-neck"></div>
+            <div class="b-body">
+              <div class="b-liquid" style="background:${chem.liquid};"></div>
+              <div class="b-shine"></div>
+            </div>
+          </div>
+          <div class="chem-meta">
+            <div class="chem-formula chem">
+              <span>${chem.formula}</span>
+              ${chem.tag ? `<span class="badge-tag ${chem.tagClass || ''}">${chem.tag}</span>` : ''}
+            </div>
+            <div class="chem-desc">${chem.name}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('group-1-wrapper').classList.toggle('hidden', app.mode === 'detective');
+      document.getElementById('group-1-list').innerHTML = ['Zn', 'Al'].map(k => makeCard(CHEMICALS[k])).join('');
+      document.getElementById('group-2-list').innerHTML = ['NaOH', 'CH3COOH'].map(k => makeCard(CHEMICALS[k])).join('');
+      document.getElementById('group-3-list').innerHTML = ['Montequi', 'Sulfide', 'Aluminon', 'NH3Mix', 'Na2CO3', 'HCl'].map(k => makeCard(CHEMICALS[k])).join('');
+    }
+
+    function renderRack() {
+      const hasAny = app.slots.some(s => s !== null);
+      document.getElementById('rack-wood-top').classList.toggle('hidden', !hasAny);
+      document.getElementById('rack-wood-bottom').classList.toggle('hidden', !hasAny);
+
+      const grid = document.getElementById('rack-grid');
+      grid.innerHTML = app.slots.map((tube, idx) => {
+        if (!tube) {
+          return `
+            <div class="tube-slot" data-slot-idx="${idx}" data-slot-empty="true">
+              <div class="empty-slot-box" data-add-slot="${idx}">
+                <div style="font-size:2rem; opacity:0.75;">🧪</div>
+                <div>Vị trí ${idx + 1}</div>
+                <div style="font-size:0.8rem; font-weight:700;">+ Kéo hoặc Bấm Ống nghiệm sạch vào đây</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const isActive = app.activeSlot === idx;
+        const headerLabel = tube.mysteryLabel ? tube.mysteryLabel : `Ống ${idx + 1}`;
+        const contentsHtml = tube.addedOrder.length
+          ? tube.addedOrder.join(' + ')
+          : '<span style="color:#94a3b8;">Ống sạch (chưa có chất)</span>';
+
+        let fxHtml = '';
+        let gasBadge = '';
+        if (tube.bubblingCO2) {
+          for (let i = 0; i < 12; i++) {
+            const left = 8 + (i * 17) % 46;
+            const delay = (i * 0.12).toFixed(2);
+            fxHtml += `<div class="co2-bubble" style="left:${left}px; animation-delay:${delay}s;"></div>`;
+          }
+          gasBadge = `<div class="gas-tag chem">🫧 Khí CO<sub>2</sub>↑</div>`;
+        }
+
+        return `
+          <div class="tube-slot ${isActive ? 'is-active' : ''}" data-slot-idx="${idx}" data-slot-empty="false">
+            <div class="tube-header-tag ${tube.mysteryLabel ? 'mystery-tag' : ''}">
+              <span>${headerLabel}</span>
+              ${isActive ? '<span class="active-dot">Đang chọn</span>' : ''}
+            </div>
+
+            <div class="tube-visual" id="tube-vis-${idx}" data-select-slot="${idx}">
+              <div class="pipette-box" id="pip-${idx}">
+                <div class="pip-bulb"></div>
+                <div class="pip-stem"></div>
+                <div class="pip-drop"></div>
+              </div>
+
+              ${gasBadge}
+
+              <div class="tube-rim"></div>
+              <div class="glass-tube">
+                <div class="glass-glare"></div>
+                <div class="tube-ticks"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="liquid-layer" style="height:${tube.volume}%; background-color:${tube.liquidColor};">
+                  ${tube.volume > 0 ? '<div class="liquid-meniscus"></div>' : ''}
+                </div>
+                <div class="precip-layer ${tube.isGelatinous ? 'gelatinous' : ''} ${tube.compacted ? 'compacted' : ''}"
+                     style="height:${tube.precipHeight}%; background-color:${tube.precipColor}; opacity:${tube.precipHeight > 0 ? 0.97 : 0};">
+                </div>
+                <div class="fx-layer" id="fx-${idx}">${fxHtml}</div>
+              </div>
+            </div>
+
+            <div class="tube-footer">
+              <div class="tube-contents-text chem">${contentsHtml}</div>
+              <div class="tube-mini-actions">
+                <button class="t-btn" data-wash-slot="${idx}">🚿 ${tube.mysteryLabel ? 'Thử lại' : 'Rửa'}</button>
+                ${tube.mysteryLabel ? '' : `<button class="t-btn btn-del" data-remove-slot="${idx}">✖ Bỏ ống</button>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateStatusHint();
+    }
+
+    function updateStatusHint() {
+      const hint = document.getElementById('status-hint');
+      if (app.activeSlot === -1 || !app.slots[app.activeSlot]) {
+        hint.textContent = '👉 Bước 1: Bấm hoặc kéo "Ống nghiệm sạch" bên phải vào giá để bắt đầu!';
+      } else {
+        hint.textContent = `✅ Đang chọn ${tubeDisplayName(app.activeSlot)} – Kéo hoặc bấm hóa chất/dụng cụ để thực hiện!`;
+      }
+    }
+
+    function logEvent(mainText, eqText, warnText = '') {
+      const box = document.getElementById('latest-log');
+      box.innerHTML = `
+        <div class="log-main">${mainText}</div>
+        ${eqText ? `<div class="log-eq">${eqText}</div>` : ''}
+        ${warnText ? `<div class="log-warn">${warnText}</div>` : ''}
+      `;
+      app.history.unshift(`${mainText}${warnText ? ' | ' + warnText : ''}`);
+      if (app.history.length > 30) app.history.pop();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      if (!app.history.length) {
+        list.innerHTML = '<div style="font-size:0.8rem; color:#94a3b8; text-align:center;">Lịch sử các bước thí nghiệm sẽ hiển thị tại đây...</div>';
+        return;
+      }
+      list.innerHTML = app.history.map(h => `<div class="history-item chem">${h}</div>`).join('');
+    }
+
+    /* ========================================================================
+       7. CUSTOM POINTER EVENTS (KÉO-THẢ CÓ GHOST & CLICK TRỰC TIẾP)
+       ======================================================================== */
+    let pointerState = null;
+
+    function createGhost(type, id) {
+      const ghost = document.createElement('div');
+      ghost.className = 'drag-ghost chem';
+      if (type === 'chem') {
+        const c = CHEMICALS[id];
+        ghost.innerHTML = `
+          <div class="bottle-mini" style="transform:scale(0.85);">
+            <div class="b-cap"></div><div class="b-neck"></div>
+            <div class="b-body"><div class="b-liquid" style="background:${c.liquid};"></div></div>
+          </div>
+          <span>${c.formula}</span>
+        `;
+      } else {
+        const t = TOOLS_META[id];
+        ghost.innerHTML = `<span style="font-size:1.35rem;">${t.icon}</span><span>${t.label}</span>`;
+      }
+      document.body.appendChild(ghost);
+      return ghost;
+    }
+
+    function findSlotAt(x, y) {
+      const els = document.elementsFromPoint(x, y);
+      for (const el of els) {
+        const slot = el.closest && el.closest('.tube-slot');
+        if (slot) return slot;
+      }
+      return null;
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll('.tube-slot.drop-highlight').forEach(el => el.classList.remove('drop-highlight'));
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      const item = e.target.closest('.draggable-item');
+      if (!item) return;
+
+      e.preventDefault();
+      getAudio();
+
+      pointerState = {
+        type: item.dataset.dragType,
+        id: item.dataset.dragId,
+        startX: e.clientX,
+        startY: e.clientY,
+        isDragging: false,
+        ghost: null
+      };
+    });
+
+    document.addEventListener('pointermove', (e) => {
+      if (!pointerState) return;
+      const dist = Math.hypot(e.clientX - pointerState.startX, e.clientY - pointerState.startY);
+
+      if (!pointerState.isDragging && dist > 6) {
+        pointerState.isDragging = true;
+        pointerState.ghost = createGhost(pointerState.type, pointerState.id);
+      }
+
+      if (pointerState.isDragging && pointerState.ghost) {
+        pointerState.ghost.style.left = `${e.clientX}px`;
+        pointerState.ghost.style.top = `${e.clientY}px`;
+
+        clearHighlights();
+        const targetSlot = findSlotAt(e.clientX, e.clientY);
+        if (targetSlot) {
+          const isEmpty = targetSlot.dataset.slotEmpty === 'true';
+          if ((pointerState.id === 'newTube' && isEmpty) || (pointerState.id !== 'newTube' && !isEmpty)) {
+            targetSlot.classList.add('drop-highlight');
+          }
+        }
+      }
+    });
+
+    document.addEventListener('pointerup', (e) => {
+      if (!pointerState) return;
+      const ps = pointerState;
+      pointerState = null;
+
+      clearHighlights();
+      if (ps.ghost) ps.ghost.remove();
+
+      if (ps.isDragging) {
+        const targetSlot = findSlotAt(e.clientX, e.clientY);
+        if (!targetSlot) return;
+        const slotIdx = Number(targetSlot.dataset.slotIdx);
+
+        if (ps.type === 'tool' && ps.id === 'newTube') {
+          placeNewTube(slotIdx);
+        } else {
+          if (!app.slots[slotIdx]) {
+            showToast('Hãy bấm hoặc kéo "Ống nghiệm sạch" bên phải vào giữa trước nhé!', 'warn');
+            return;
+          }
+          app.activeSlot = slotIdx;
+          if (ps.type === 'chem') addChemicalToSlot(slotIdx, ps.id);
+          else applyToolToSlot(slotIdx, ps.id);
+        }
+      } else {
+        if (ps.type === 'tool' && ps.id === 'newTube') {
+          placeNewTube(-1);
+          return;
+        }
+        if (app.activeSlot === -1 || !app.slots[app.activeSlot]) {
+          const firstValid = app.slots.findIndex(s => s !== null);
+          if (firstValid === -1) {
+            showToast('Hãy bấm hoặc kéo "Ống nghiệm sạch" bên phải vào giữa trước nhé!', 'warn');
+            return;
+          }
+          app.activeSlot = firstValid;
+        }
+        if (ps.type === 'chem') addChemicalToSlot(app.activeSlot, ps.id);
+        else applyToolToSlot(app.activeSlot, ps.id);
+      }
+    });
+
+    document.addEventListener('pointercancel', () => {
+      if (pointerState && pointerState.ghost) pointerState.ghost.remove();
+      pointerState = null;
+      clearHighlights();
+    });
+
+    /* ========================================================================
+       8. CHUYỂN CHẾ ĐỘ & THỬ THÁCH THÁM TỬ (3 MẪU A, B, C)
+       ======================================================================== */
+    function switchMode(newMode) {
+      app.mode = newMode;
+      app.history = [];
+
+      document.getElementById('btn-mode-open').classList.toggle('active', newMode === 'open');
+      const detBtn = document.getElementById('btn-mode-detective');
+      detBtn.classList.toggle('active', newMode === 'detective');
+      detBtn.classList.toggle('detective', newMode === 'detective');
+      document.getElementById('detective-panel').classList.toggle('hidden', newMode !== 'detective');
+
+      if (newMode === 'open') {
+        app.slots = [null, null, null];
+        app.activeSlot = -1;
+        renderChemicalShelf();
+        renderRack();
+        renderHistory();
+        logEvent('🔬 Chế độ Thực hành mở: Hãy kéo/bấm "Ống nghiệm sạch" vào giá để tự do thí nghiệm với Zn²⁺ và Al³⁺!', '');
+      } else {
+        startNewDetectiveRound(false);
+      }
+    }
+
+    function startNewDetectiveRound(showNotice = true) {
+      const pool = ['Zn', 'Al', Math.random() < 0.5 ? 'Zn' : 'Al'];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      app.mysteryIons = pool;
+      app.roundGraded = false;
+      app.slots = [
+        createTube(pool[0], 'Mẫu A'),
+        createTube(pool[1], 'Mẫu B'),
+        createTube(pool[2], 'Mẫu C')
+      ];
+      app.activeSlot = 0;
+      app.history = [];
+
+      [0, 1, 2].forEach(i => {
+        const sel = document.getElementById(`ans-${i}`);
+        sel.value = '';
+        sel.disabled = false;
+        const card = document.getElementById(`ans-card-${i}`);
+        card.classList.remove('correct', 'wrong');
+      });
+      document.getElementById('btn-grade').disabled = false;
+
+      renderChemicalShelf();
+      renderRack();
+      renderHistory();
+      logEvent('🕵️‍♂️ Lượt Thử thách mới! Đã nạp 3 mẫu ẩn A, B, C. Gợi ý: Dùng CH₃COOH + Montequi (tìm Zn²⁺ trước), NH₃ + NH₄Cl hoặc Na₂CO₃ để phân biệt!', '');
+      if (showNotice) showToast('🎲 Đã tạo 3 mẫu ẩn A, B, C mới!', 'info');
+    }
+
+    function gradeDetectiveRound() {
+      if (app.roundGraded) return;
+      const picks = [0, 1, 2].map(i => document.getElementById(`ans-${i}`).value);
+      if (picks.some(p => !p)) {
+        showToast('Hãy chọn đủ đáp án cho cả 3 mẫu A, B, C trước khi Chấm điểm nhé!', 'warn');
+        return;
+      }
+
+      app.roundGraded = true;
+      app.roundsPlayed++;
+      let rightCount = 0;
+      const names = ['Mẫu A', 'Mẫu B', 'Mẫu C'];
+      const details = [];
+
+      [0, 1, 2].forEach(i => {
+        const isRight = picks[i] === app.mysteryIons[i];
+        if (isRight) rightCount++;
+        const card = document.getElementById(`ans-card-${i}`);
+        card.classList.add(isRight ? 'correct' : 'wrong');
+        document.getElementById(`ans-${i}`).disabled = true;
+
+        const actualHtml = CHEMICALS[app.mysteryIons[i]].formula;
+        const pickHtml = CHEMICALS[picks[i]].formula;
+        details.push(
+          isRight
+            ? `✅ <strong>${names[i]}</strong>: Chính xác là <strong>${actualHtml}</strong> (+10 điểm)`
+            : `❌ <strong>${names[i]}</strong>: Bạn chọn ${pickHtml}, đáp án đúng là <strong>${actualHtml}</strong>`
+        );
+      });
+
+      const earned = rightCount * 10;
+      app.totalScore += earned;
+      if (rightCount === 3) app.roundsPerfect++;
+
+      document.getElementById('btn-grade').disabled = true;
+      document.getElementById('det-score-badge').textContent = `⭐ Điểm: ${app.totalScore}`;
+      document.getElementById('det-round-badge').textContent = `🏆 Lượt đúng: ${app.roundsPerfect}/${app.roundsPlayed}`;
+
+      playSound(rightCount === 3 ? 'win' : 'wrong');
+
+      document.getElementById('grade-icon').textContent = rightCount === 3 ? '🏆' : (rightCount >= 1 ? '👏' : '🤔');
+      document.getElementById('grade-title').textContent =
+        rightCount === 3 ? 'XUẤT SẮC! ĐÚNG CẢ 3/3 MẪU (+30 ĐIỂM)' : `BẠN ĐOÁN ĐÚNG ${rightCount}/3 MẪU (+${earned} ĐIỂM)`;
+      document.getElementById('grade-title').style.color = rightCount === 3 ? '#15803d' : '#b45309';
+      document.getElementById('grade-body').innerHTML = details.join('<br>') +
+        '<br><br>💡 <strong>Mẹo nhanh:</strong> Dùng <strong>CH₃COOH + Montequi</strong> ra tủa tím sim là <strong>Zn²⁺</strong>; dùng <strong>NH₃ + NH₄Cl</strong> ra tủa trắng keo hoặc <strong>Na₂CO₃</strong> sủi bọt khí CO₂↑ là <strong>Al³⁺</strong>!';
+
+      document.getElementById('grade-modal').classList.remove('hidden');
+    }
+
+    /* ========================================================================
+       9. HỆ THỐNG VÒNG QUAY NGẪU NHIÊN 2A1 & ĐỒNG HỒ ĐẾM NGƯỢC TÍCH HỢP
+       ======================================================================== */
+    const CLASS_2A1_DEFAULT = [
+      'Đỗ Quỳnh Anh',
+      'Nguyễn Đức Hồng Anh',
+      'Nguyễn Phương Anh',
+      'Nguyễn Việt Anh',
+      'Phạm Thế Anh',
+      'Hoàng Ngọc Bích',
+      'Nguyễn Tiến Cường',
+      'Phạm Anh Dũng',
+      'Phạm Huy Dũng',
+      'Bùi Ngọc Dương',
+      'Bùi Tiến Dương',
+      'Đồng Thái Dương',
+      'Tăng Minh Đức',
+      'Tăng Thị Thu Hà',
+      'Lưu Nguyễn Hoàn Hảo',
+      'Nguyễn Duy Thế Hiển',
+      'Nguyễn Mạnh Hùng',
+      'Phạm Quang Huy',
+      'Trần Quốc Kiệt',
+      'Nguyễn Ngọc Lương',
+      'Nguyễn Phương Minh Minh',
+      'Nguyễn Hà My',
+      'Nguyễn Thị Kim Ngân',
+      'Nguyễn Ngọc Nhung',
+      'Vũ Đức Phong',
+      'Tăng Văn Phúc',
+      'Tô Vũ Trung Sơn',
+      'Lê Tiến Thành',
+      'Nguyễn Công Thành Trung',
+      'Hoàng Lê Anh Vũ'
+    ];
+
+    const SLICE_COLORS = [
+      '#bae6fd', '#fde68a', '#bbf7d0', '#fecdd3', '#ddd6fe',
+      '#fed7aa', '#a5f3fc', '#fef08a', '#c7d2fe', '#fbcfe8'
+    ];
+
+    const CLASS_STORAGE_KEY = 'lab_cation3_class_2a1_v1';
+
+    const classState = {
+      students: [],
+      calledHistory: [],
+      currentPracticingId: null,
+      lastWinnerId: null,
+      wheelContext: 'lab',    // 'lab' | 'warmup'
+      rotation: 0,
+      isSpinning: false,
+      timerDuration: 30,
+      timerLeft: 30,
+      timerRunning: false,
+      timerInterval: null
+    };
+
+    /* ========================================================================
+       9.5. DỮ LIỆU & LOGIC MODAL KHỞI ĐỘNG (5 CÂU HỎI ỨNG DỤNG Al3+, Zn2+)
+       ======================================================================== */
+    const WARMUP_QUESTIONS = [
+      {
+        title: 'Câu 1 (Ứng dụng Al³⁺ trong Y – Dược): "Vệ sĩ" của dạ dày 💊',
+        text: 'Trong các gói thuốc hỗn dịch màu trắng sữa trị đau dạ dày, trào ngược axit (như thuốc chữ P, Maalox...), thành phần chính thường chứa Nhôm hydroxyd Al(OH)<sub>3</sub>. Vai trò của chất này trong dạ dày là gì?',
+        options: [
+          'Tạo vị ngọt dễ uống.',
+          'Trung hòa bớt lượng axit dịch vị dư thừa và tráng bảo vệ niêm mạc dạ dày.',
+          'Tiêu hóa nhanh thịt cá.',
+          'Làm giảm cơn đau đầu.'
+        ],
+        correct: 1,
+        comment: 'Lát nữa nhỏ NaOH vào Al<sup>3+</sup> sẽ ra đúng kết tủa trắng keo Al(OH)<sub>3</sub> giống hệt thuốc dạ dày luôn!'
+      },
+      {
+        title: 'Câu 2 (Ứng dụng Zn²⁺ trong Y – Dược): "Bạn thân" của hệ miễn dịch & tiêu hóa 🩺',
+        text: 'Tại quầy thuốc, khi trẻ nhỏ bị tiêu chảy cấp, biếng ăn hoặc người lớn muốn tăng sức đề kháng, giảm rụng tóc, dược sĩ thường khuyên bổ sung vi chất nào sau đây?',
+        options: [
+          'Chì (Pb<sup>2+</sup>)',
+          'Thủy ngân (Hg<sub>2</sub><sup>2+</sup>)',
+          'Kẽm (Zn<sup>2+</sup>)',
+          'Bari (Ba<sup>2+</sup>)'
+        ],
+        correct: 2,
+        comment: 'Kẽm là vi chất "vàng" giúp mau lành niêm mạc ruột và giảm mụn trứng cá, còn 3 ông kia uống vào là đi cấp cứu ngay!'
+      },
+      {
+        title: 'Câu 3 (Ứng dụng Zn²⁺ trong Da liễu & Mỹ phẩm): "Tấm khiên" bảo vệ da 🧴',
+        text: 'Trong kem chống nắng vật lý, kem trị hăm tã cho em bé và thuốc mỡ bôi da dịu vết ngứa, người ta rất hay dùng một hợp chất bột màu trắng của Kẽm để phản xạ tia UV và kháng khuẩn nhẹ. Đó là chất nào?',
+        options: [
+          'Kẽm oxit (ZnO)',
+          'Kẽm sulfua (ZnS)',
+          'Kẽm clorua (ZnCl<sub>2</sub>)',
+          'Kim loại kẽm nguyên chất'
+        ],
+        correct: 0,
+        comment: 'Lần sau mua kem chống nắng, các em lật mặt sau xem bảng thành phần, thấy chữ <strong>Zinc Oxide</strong> chính là anh ZnO này đấy!'
+      },
+      {
+        title: 'Câu 4 (Ứng dụng Al³⁺ trong đời sống): Phép màu của Phèn chua 💧',
+        text: 'Vào mùa mưa lũ hoặc ở vùng nước giếng bị đục, người dân thường lấy một cục Phèn chua (chứa ion Al<sup>3+</sup>) khuấy đều vào lu nước rồi để yên. Sau một lúc, nước trở nên trong vắt vì lý do nào sau đây?',
+        options: [
+          'Phèn chua làm nước bốc hơi nhanh.',
+          'Ion Al<sup>3+</sup> tạo ra kết tủa dạng keo Al(OH)<sub>3</sub>, bám dính lấy bụi bẩn và kéo chúng lắng xuống đáy.',
+          'Phèn chua có mùi thơm át đi mùi bùn.',
+          'Ion Al<sup>3+</sup> biến bùn đất thành nước sạch.'
+        ],
+        correct: 1,
+        comment: 'Cũng là tính chất tạo <strong>tủa trắng keo</strong> của Al<sup>3+</sup> — vừa cứu dạ dày, vừa làm trong nước cực đỉnh!'
+      },
+      {
+        title: 'Câu 5 (Cảnh báo thực tế với Al³⁺): Mẹo nhà bếp chuẩn Hóa học 🍲',
+        text: 'Tại sao các chuyên gia dinh dưỡng khuyên không nên dùng nồi nhôm để muối dưa chua, nấu canh chua hoặc đựng thức ăn quá mặn để qua đêm?',
+        options: [
+          'Vì nồi nhôm sẽ bị đổi sang màu tím sim.',
+          'Vì nhôm có tính lưỡng tính, dễ bị axit trong dưa/canh chua ăn mòn, giải phóng nhiều ion Al<sup>3+</sup> ngấm vào thức ăn không tốt cho sức khỏe.',
+          'Vì nồi nhôm không truyền nhiệt được khi gặp canh chua.',
+          'Vì canh chua sẽ làm nồi nhôm đông cứng lại.'
+        ],
+        correct: 1,
+        comment: 'Chính vì tính <strong>lưỡng tính</strong> (gặp axit cũng tan, gặp kiềm mạnh cũng tan) mà hôm nay Al<sup>3+</sup> và Zn<sup>2+</sup> được xếp chung một nhà Cation Nhóm III!'
+      }
+    ];
+
+    const warmupState = {
+      index: 0,
+      selectedByQ: {},
+      timerLeft: 15,
+      timerInterval: null
+    };
+
+    const FINGER_LABELS = ['☝️ 1 • A', '✌️ 2 • B', '🤟 3 • C', '🖖 4 • D'];
+
+    function renderWarmupQuestion() {
+      const q = WARMUP_QUESTIONS[warmupState.index];
+      const picked = warmupState.selectedByQ[warmupState.index];
+
+      document.getElementById('warmup-counter').textContent = `Câu ${warmupState.index + 1} / ${WARMUP_QUESTIONS.length}`;
+      document.getElementById('btn-warmup-prev').disabled = warmupState.index === 0;
+      document.getElementById('btn-warmup-next').disabled = warmupState.index === WARMUP_QUESTIONS.length - 1;
+      document.getElementById('warmup-q-title').textContent = q.title;
+      document.getElementById('warmup-q-text').innerHTML = q.text;
+
+      const optWrap = document.getElementById('warmup-options');
+      optWrap.innerHTML = q.options.map((optHtml, idx) => {
+        let cls = '';
+        if (picked !== undefined) {
+          if (idx === q.correct) cls = 'is-correct';
+          else if (idx === picked) cls = 'is-wrong';
+        }
+        return `
+          <button class="warmup-opt-btn ${cls}" data-opt-idx="${idx}">
+            <span class="opt-finger">${FINGER_LABELS[idx]}</span>
+            <span>${optHtml}</span>
+          </button>
+        `;
+      }).join('');
+
+      const fb = document.getElementById('warmup-feedback');
+      if (picked !== undefined) {
+        const isRight = picked === q.correct;
+        fb.innerHTML = `${isRight ? '✅ <strong>Chính xác!</strong>' : '❌ <strong>Chưa đúng rồi!</strong>'} 💬 <em>Lời bình của Giảng viên:</em> ${q.comment}`;
+        fb.classList.remove('hidden');
+      } else {
+        fb.classList.add('hidden');
+      }
+    }
+
+    function startWarmupTimer(seconds) {
+      clearInterval(warmupState.timerInterval);
+      warmupState.timerLeft = seconds;
+      document.getElementById('btn-warmup-15s').classList.toggle('active', seconds === 15);
+      document.getElementById('btn-warmup-30s').classList.toggle('active', seconds === 30);
+
+      const updateDigits = () => {
+        const el = document.getElementById('warmup-timer-digits');
+        el.textContent = formatMMSS(warmupState.timerLeft);
+        el.classList.toggle('danger', warmupState.timerLeft <= 5);
+      };
+      updateDigits();
+
+      warmupState.timerInterval = setInterval(() => {
+        if (warmupState.timerLeft > 0) {
+          warmupState.timerLeft--;
+          updateDigits();
+          if (warmupState.timerLeft > 0 && warmupState.timerLeft <= 5) {
+            playSound('beep');
+          } else if (warmupState.timerLeft === 0) {
+            clearInterval(warmupState.timerInterval);
+            playSound('bell');
+            showToast('⏰ Hết giờ trả lời câu hỏi!', 'warn');
+          }
+        }
+      }, 1000);
+    }
+
+    function stopWarmupTimer() {
+      clearInterval(warmupState.timerInterval);
+    }
+
+    function buildStudentList(names) {
+      return names.map((name, idx) => ({
+        id: `hs_${idx + 1}_${Date.now()}`,
+        stt: idx + 1,
+        name: name.trim(),
+        active: true,
+        points: 0
+      }));
+    }
+
+    function loadClassList() {
+      try {
+        const raw = localStorage.getItem(CLASS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            classState.students = buildStudentList(parsed);
+            return;
+          }
+        }
+      } catch (e) {}
+      classState.students = buildStudentList(CLASS_2A1_DEFAULT);
+    }
+
+    function saveClassList() {
+      try {
+        localStorage.setItem(CLASS_STORAGE_KEY, JSON.stringify(classState.students.map(s => s.name)));
+      } catch (e) {}
+    }
+
+    function getActiveStudents() {
+      return classState.students.filter(s => s.active);
+    }
+
+    function formatSliceLabel(student, total) {
+      const prefix = `${student.stt}. `;
+      const parts = student.name.split(/\s+/);
+      const maxLen = total >= 24 ? 15 : (total >= 14 ? 18 : 24);
+      if ((prefix + student.name).length <= maxLen) return prefix + student.name;
+      if (parts.length >= 2) {
+        const shortName = parts.slice(-2).join(' ');
+        if ((prefix + shortName).length <= maxLen + 2) return prefix + shortName;
+      }
+      return (prefix + student.name).slice(0, maxLen - 1) + '…';
+    }
+
+    const wheelCanvas = document.getElementById('wheel-canvas');
+    const wheelCtx = wheelCanvas.getContext('2d');
+
+    function resizeWheelCanvas() {
+      const stage = wheelCanvas.parentElement;
+      if (!stage) return;
+      const size = Math.max(260, Math.floor(stage.clientWidth || 380));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      wheelCanvas.width = size * dpr;
+      wheelCanvas.height = size * dpr;
+      wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawWheel();
+    }
+
+    function drawWheel() {
+      const size = wheelCanvas.clientWidth || 380;
+      const cx = size / 2;
+      const cy = size / 2;
+      const radius = size / 2 - 4;
+
+      wheelCtx.clearRect(0, 0, size, size);
+
+      const active = getActiveStudents();
+      if (active.length === 0) {
+        wheelCtx.beginPath();
+        wheelCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+        wheelCtx.fillStyle = '#f0f9ff';
+        wheelCtx.fill();
+        wheelCtx.fillStyle = '#0369a1';
+        wheelCtx.font = '800 16px "Segoe UI", sans-serif';
+        wheelCtx.textAlign = 'center';
+        wheelCtx.textBaseline = 'middle';
+        wheelCtx.fillText('Đã gọi hết danh sách!', cx, cy - 10);
+        wheelCtx.font = '600 13px "Segoe UI", sans-serif';
+        wheelCtx.fillStyle = '#64748b';
+        wheelCtx.fillText('Bấm "Khôi phục đủ 30 bạn"', cx, cy + 14);
+        return;
+      }
+
+      const n = active.length;
+      const arc = (Math.PI * 2) / n;
+      const fontSize = n >= 26 ? Math.max(9.5, Math.round(size * 0.024))
+                     : n >= 16 ? Math.max(11, Math.round(size * 0.028))
+                     : Math.max(13, Math.round(size * 0.032));
+
+      for (let i = 0; i < n; i++) {
+        const startAngle = classState.rotation + i * arc;
+        const endAngle = startAngle + arc;
+
+        wheelCtx.beginPath();
+        wheelCtx.moveTo(cx, cy);
+        wheelCtx.arc(cx, cy, radius, startAngle, endAngle);
+        wheelCtx.closePath();
+        wheelCtx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
+        wheelCtx.fill();
+        wheelCtx.lineWidth = 1.5;
+        wheelCtx.strokeStyle = '#ffffff';
+        wheelCtx.stroke();
+
+        wheelCtx.save();
+        wheelCtx.translate(cx, cy);
+        wheelCtx.rotate(startAngle + arc / 2);
+        wheelCtx.textAlign = 'right';
+        wheelCtx.textBaseline = 'middle';
+        wheelCtx.fillStyle = '#0f172a';
+        wheelCtx.font = `800 ${fontSize}px "Segoe UI", sans-serif`;
+        wheelCtx.fillText(formatSliceLabel(active[i], n), radius - 12, 0);
+        wheelCtx.restore();
+      }
+    }
+
+    function getPointerSliceIndex(rot, count) {
+      if (count <= 0) return -1;
+      const arc = (Math.PI * 2) / count;
+      const norm = ((-rot % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      return Math.floor(norm / arc) % count;
+    }
+
+    function spinWheel() {
+      if (classState.isSpinning) return;
+      const active = getActiveStudents();
+      if (active.length === 0) {
+        showToast('Đã gọi hết danh sách! Hãy bấm "Khôi phục đủ 30 bạn".', 'warn');
+        return;
+      }
+
+      getAudio();
+      classState.isSpinning = true;
+      document.getElementById('winner-result-box').classList.add('hidden');
+      document.getElementById('btn-wheel-center').disabled = true;
+      document.getElementById('btn-wheel-spin').disabled = true;
+
+      const startRot = classState.rotation;
+      const extraSpins = 6 + Math.floor(Math.random() * 4);
+      const totalDelta = extraSpins * Math.PI * 2 + Math.random() * Math.PI * 2;
+      const duration = 4200 + Math.random() * 600;
+      const startTime = performance.now();
+
+      let lastSlice = getPointerSliceIndex(startRot, active.length);
+      const pointerEl = document.getElementById('wheel-pointer');
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 4);
+
+        classState.rotation = startRot + totalDelta * ease;
+        drawWheel();
+
+        const currentSlice = getPointerSliceIndex(classState.rotation, active.length);
+        if (currentSlice !== lastSlice) {
+          lastSlice = currentSlice;
+          playSound('tick');
+          pointerEl.classList.add('tick-bounce');
+          setTimeout(() => pointerEl.classList.remove('tick-bounce'), 55);
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          classState.rotation = classState.rotation % (Math.PI * 2);
+          classState.isSpinning = false;
+          document.getElementById('btn-wheel-center').disabled = false;
+          document.getElementById('btn-wheel-spin').disabled = false;
+
+          const winnerIdx = getPointerSliceIndex(classState.rotation, active.length);
+          const winner = active[winnerIdx];
+          if (winner) onWheelWinner(winner);
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function onWheelWinner(student) {
+      classState.lastWinnerId = student.id;
+      playSound('win');
+      launchConfetti();
+
+      const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      classState.calledHistory.unshift({
+        studentId: student.id,
+        stt: student.stt,
+        name: student.name,
+        time: nowStr
+      });
+
+      document.getElementById('winner-result-title').textContent = `🎉 CHÚC MỪNG HỌC SINH ĐƯỢC CHỌN (STT ${String(student.stt).padStart(2, '0')})`;
+      document.getElementById('winner-result-name').textContent = student.name;
+      document.getElementById('winner-result-box').classList.remove('hidden');
+
+      renderWheelStatsAndHistory();
+    }
+
+    function assignPracticingStudent(studentId, autoStartSec = 0) {
+      const student = classState.students.find(s => s.id === studentId);
+      if (!student) return;
+      classState.currentPracticingId = student.id;
+      updateClassroomBarUI();
+      document.getElementById('wheel-modal').classList.add('hidden');
+      if (autoStartSec > 0) {
+        setInlineTimer(autoStartSec, true);
+        showToast(`🎯 Mời ${student.name} lên thực hành (${autoStartSec} giây)!`, 'success');
+      }
+    }
+
+    function addPointToStudent(studentId) {
+      const student = classState.students.find(s => s.id === studentId);
+      if (!student) return;
+      student.points++;
+      playSound('win');
+      updateClassroomBarUI();
+      renderWheelStatsAndHistory();
+      showToast(`⭐ Đã cộng +1 điểm cho ${student.name} (Tổng: +${student.points})!`, 'success');
+    }
+
+    function updateClassroomBarUI() {
+      const pill = document.getElementById('active-student-pill');
+      const nameEl = document.getElementById('active-student-name');
+      const ptsEl = document.getElementById('active-student-pts');
+      const plusBtn = document.getElementById('btn-bar-plus');
+
+      const wPill = document.getElementById('warmup-student-pill');
+      const wNameEl = document.getElementById('warmup-student-name');
+      const wPtsEl = document.getElementById('warmup-student-pts');
+      const wPlusBtn = document.getElementById('btn-warmup-plus');
+
+      const student = classState.students.find(s => s.id === classState.currentPracticingId);
+      if (!student) {
+        pill.classList.remove('has-student');
+        nameEl.textContent = 'Chưa chọn học sinh – Bấm Quay tên!';
+        ptsEl.classList.add('hidden');
+        plusBtn.disabled = true;
+
+        if (wPill) {
+          wPill.classList.remove('has-student');
+          wNameEl.textContent = 'Chưa quay tên';
+          wPtsEl.classList.add('hidden');
+          wPlusBtn.disabled = true;
+        }
+      } else {
+        pill.classList.add('has-student');
+        nameEl.textContent = `${student.stt}. ${student.name}`;
+        ptsEl.textContent = `+${student.points}đ`;
+        ptsEl.classList.remove('hidden');
+        plusBtn.disabled = false;
+
+        if (wPill) {
+          wPill.classList.add('has-student');
+          wNameEl.textContent = `${student.stt}. ${student.name}`;
+          wPtsEl.textContent = `+${student.points}đ`;
+          wPtsEl.classList.remove('hidden');
+          wPlusBtn.disabled = false;
+        }
+      }
+    }
+
+    function renderWheelStatsAndHistory() {
+      const activeCount = getActiveStudents().length;
+      const totalCount = classState.students.length;
+      document.getElementById('wheel-remain-pill').textContent = `Còn lại: ${activeCount}/${totalCount} HS`;
+      document.getElementById('called-count').textContent = classState.calledHistory.length;
+
+      const listEl = document.getElementById('called-list-scroll');
+      if (classState.calledHistory.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; padding:18px 8px; font-size:0.82rem; color:#64748b;">Chưa có học sinh nào được gọi.</div>';
+        return;
+      }
+
+      listEl.innerHTML = classState.calledHistory.map(item => {
+        const st = classState.students.find(s => s.id === item.studentId);
+        const pts = st ? st.points : 0;
+        const removedNote = st && !st.active ? ' • Đã loại' : '';
+        return `
+          <div class="called-row">
+            <div class="called-left">
+              <div class="called-stt">${item.stt}</div>
+              <div style="min-width:0;">
+                <div class="called-name">${item.name}</div>
+                <div class="called-meta">Lúc ${item.time}${removedNote}</div>
+              </div>
+            </div>
+            <div class="called-right">
+              ${pts > 0 ? `<span class="pts-chip">⭐ +${pts}</span>` : ''}
+              <button class="btn-add-pt" data-pt-id="${item.studentId}">+1 điểm</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Đồng hồ đếm ngược trực tiếp ---
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateInlineTimerUI() {
+      const digits = document.getElementById('inline-timer-digits');
+      const toggleBtn = document.getElementById('btn-timer-toggle');
+
+      digits.textContent = formatMMSS(classState.timerLeft);
+      digits.classList.remove('warn', 'danger');
+      if (classState.timerLeft <= 5) {
+        digits.classList.add('danger');
+      } else if (classState.timerLeft <= 10) {
+        digits.classList.add('warn');
+      }
+
+      if (classState.timerRunning) {
+        toggleBtn.textContent = '⏸ Tạm dừng';
+        toggleBtn.classList.add('running');
+      } else {
+        toggleBtn.textContent = '▶ Chạy';
+        toggleBtn.classList.remove('running');
+      }
+    }
+
+    function setInlineTimer(seconds, autoStart = false) {
+      clearInterval(classState.timerInterval);
+      classState.timerRunning = false;
+      classState.timerDuration = seconds;
+      classState.timerLeft = seconds;
+
+      document.querySelectorAll('[data-tsec]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.tsec) === seconds);
+      });
+
+      updateInlineTimerUI();
+      if (autoStart) startInlineTimer();
+    }
+
+    function startInlineTimer() {
+      getAudio();
+      if (classState.timerLeft <= 0) classState.timerLeft = classState.timerDuration;
+      if (classState.timerRunning) return;
+
+      classState.timerRunning = true;
+      updateInlineTimerUI();
+
+      classState.timerInterval = setInterval(() => {
+        if (classState.timerLeft > 0) {
+          classState.timerLeft--;
+          updateInlineTimerUI();
+
+          if (classState.timerLeft > 0 && classState.timerLeft <= 5) {
+            playSound('beep');
+          } else if (classState.timerLeft === 0) {
+            clearInterval(classState.timerInterval);
+            classState.timerRunning = false;
+            updateInlineTimerUI();
+            playSound('bell');
+            showToast('⏰ Hết giờ thực hành rồi!', 'warn');
+          }
+        }
+      }, 1000);
+    }
+
+    function toggleInlineTimer() {
+      if (classState.timerRunning) {
+        clearInterval(classState.timerInterval);
+        classState.timerRunning = false;
+        updateInlineTimerUI();
+      } else {
+        startInlineTimer();
+      }
+    }
+
+    // --- Pháo giấy Confetti ---
+    let confettiAnimId = null;
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#0284c7', '#ec4899', '#16a34a', '#eab308', '#f97316', '#8b5cf6'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: 8 + Math.random() * 7,
+        h: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 3.2,
+        vy: 2.8 + Math.random() * 3.8,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.16
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = 0;
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y < canvas.height + 20) alive++;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (alive > 0) {
+          confettiAnimId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      cancelAnimationFrame(confettiAnimId);
+      frame();
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `toast toast-${type} show`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2900);
+    }
+
+    /* ========================================================================
+       10. KHỞI TẠO TOÀN BỘ SỰ KIỆN KHI TẢI TRANG
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderChemicalShelf();
+      renderRack();
+      renderHistory();
+
+      loadClassList();
+      updateClassroomBarUI();
+      updateInlineTimerUI();
+      renderWheelStatsAndHistory();
+
+      window.addEventListener('resize', () => {
+        if (!document.getElementById('wheel-modal').classList.contains('hidden')) {
+          resizeWheelCanvas();
+        }
+      });
+
+      // Công tắc Nhỏ vài giọt / Cho dư
+      document.getElementById('dose-few').addEventListener('click', () => {
+        app.doseMode = 'few';
+        document.getElementById('dose-few').classList.add('active');
+        document.getElementById('dose-excess').classList.remove('active', 'excess');
+      });
+      document.getElementById('dose-excess').addEventListener('click', () => {
+        app.doseMode = 'excess';
+        document.getElementById('dose-few').classList.remove('active');
+        document.getElementById('dose-excess').classList.add('active', 'excess');
+      });
+
+      // Click trên giá ống nghiệm
+      document.getElementById('rack-grid').addEventListener('click', (e) => {
+        const addBtn = e.target.closest('[data-add-slot]');
+        if (addBtn) { placeNewTube(Number(addBtn.dataset.addSlot)); return; }
+        const washBtn = e.target.closest('[data-wash-slot]');
+        if (washBtn) { applyToolToSlot(Number(washBtn.dataset.washSlot), 'wash'); return; }
+        const remBtn = e.target.closest('[data-remove-slot]');
+        if (remBtn) {
+          const idx = Number(remBtn.dataset.removeSlot);
+          app.slots[idx] = null;
+          if (app.activeSlot === idx) app.activeSlot = app.slots.findIndex(s => s !== null);
+          renderRack();
+          showToast(`Đã bỏ Ống ${idx + 1} khỏi giá.`, 'info');
+          return;
+        }
+        const selTube = e.target.closest('[data-select-slot]');
+        if (selTube) {
+          app.activeSlot = Number(selTube.dataset.selectSlot);
+          renderRack();
+        }
+      });
+
+      // Chuyển 2 chế độ thí nghiệm
+      document.getElementById('btn-mode-open').addEventListener('click', () => switchMode('open'));
+      document.getElementById('btn-mode-detective').addEventListener('click', () => switchMode('detective'));
+
+      // Làm mới bàn
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        if (app.mode === 'open') {
+          app.slots = [null, null, null];
+          app.activeSlot = -1;
+          app.history = [];
+          renderRack();
+          renderHistory();
+          showToast('Đã làm mới bàn thí nghiệm!', 'info');
+        } else {
+          startNewDetectiveRound(true);
+        }
+      });
+
+      // Âm thanh dùng chung
+      document.getElementById('btn-sound').addEventListener('click', (e) => {
+        soundOn = !soundOn;
+        e.target.textContent = soundOn ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+      });
+
+      // Xóa nhật ký
+      document.getElementById('btn-clear-log').addEventListener('click', () => {
+        app.history = [];
+        renderHistory();
+      });
+
+      // Modal Sơ đồ 3
+      const chartModal = document.getElementById('chart-modal');
+      document.getElementById('btn-chart').addEventListener('click', () => chartModal.classList.remove('hidden'));
+      document.getElementById('close-chart').addEventListener('click', () => chartModal.classList.add('hidden'));
+      chartModal.addEventListener('click', (e) => { if (e.target === chartModal) chartModal.classList.add('hidden'); });
+
+      // Thử thách Thám tử
+      document.getElementById('btn-grade').addEventListener('click', gradeDetectiveRound);
+      document.getElementById('btn-new-round').addEventListener('click', () => startNewDetectiveRound(true));
+      const gradeModal = document.getElementById('grade-modal');
+      document.getElementById('btn-grade-close').addEventListener('click', () => gradeModal.classList.add('hidden'));
+      document.getElementById('btn-grade-next').addEventListener('click', () => {
+        gradeModal.classList.add('hidden');
+        startNewDetectiveRound(true);
+      });
+
+      // Thanh Điều Khiển Lớp Học & Đồng hồ trực tiếp
+      const wheelModal = document.getElementById('wheel-modal');
+      const warmupModal = document.getElementById('warmup-modal');
+
+      const openWheelModal = (context = 'lab') => {
+        classState.wheelContext = context;
+        const btnA = document.getElementById('btn-w-30s');
+        const btnB = document.getElementById('btn-w-60s');
+        if (context === 'warmup') {
+          btnA.textContent = '🎯 Về câu hỏi (15s)';
+          btnB.textContent = '🎯 Về câu hỏi (30s)';
+        } else {
+          btnA.textContent = '⏱️ Lên thực hành (30s)';
+          btnB.textContent = '⏱️ Lên thực hành (60s)';
+        }
+        wheelModal.classList.remove('hidden');
+        requestAnimationFrame(() => resizeWheelCanvas());
+      };
+
+      document.getElementById('btn-open-wheel').addEventListener('click', () => openWheelModal('lab'));
+      document.getElementById('btn-bar-wheel').addEventListener('click', () => openWheelModal('lab'));
+      document.getElementById('close-wheel').addEventListener('click', () => wheelModal.classList.add('hidden'));
+      wheelModal.addEventListener('click', (e) => { if (e.target === wheelModal) wheelModal.classList.add('hidden'); });
+
+      // Sự kiện Modal Khởi động (5 câu)
+      renderWarmupQuestion();
+      document.getElementById('btn-open-warmup').addEventListener('click', () => {
+        renderWarmupQuestion();
+        warmupModal.classList.remove('hidden');
+      });
+      const closeWarmup = () => {
+        stopWarmupTimer();
+        warmupModal.classList.add('hidden');
+      };
+      document.getElementById('close-warmup').addEventListener('click', closeWarmup);
+      document.getElementById('btn-warmup-enter-lab').addEventListener('click', closeWarmup);
+      warmupModal.addEventListener('click', (e) => { if (e.target === warmupModal) closeWarmup(); });
+
+      document.getElementById('btn-warmup-prev').addEventListener('click', () => {
+        if (warmupState.index > 0) {
+          warmupState.index--;
+          stopWarmupTimer();
+          renderWarmupQuestion();
+        }
+      });
+      document.getElementById('btn-warmup-next').addEventListener('click', () => {
+        if (warmupState.index < WARMUP_QUESTIONS.length - 1) {
+          warmupState.index++;
+          stopWarmupTimer();
+          renderWarmupQuestion();
+        }
+      });
+      document.getElementById('warmup-options').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-opt-idx]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.optIdx);
+        warmupState.selectedByQ[warmupState.index] = idx;
+        stopWarmupTimer();
+        const isRight = idx === WARMUP_QUESTIONS[warmupState.index].correct;
+        playSound(isRight ? 'win' : 'wrong');
+        if (isRight) launchConfetti();
+        renderWarmupQuestion();
+      });
+      document.getElementById('btn-warmup-wheel').addEventListener('click', () => {
+        stopWarmupTimer();
+        openWheelModal('warmup');
+      });
+      document.getElementById('btn-warmup-plus').addEventListener('click', () => {
+        if (classState.currentPracticingId) addPointToStudent(classState.currentPracticingId);
+      });
+      document.getElementById('btn-warmup-15s').addEventListener('click', () => startWarmupTimer(15));
+      document.getElementById('btn-warmup-30s').addEventListener('click', () => startWarmupTimer(30));
+
+      document.getElementById('btn-bar-plus').addEventListener('click', () => {
+        if (classState.currentPracticingId) addPointToStudent(classState.currentPracticingId);
+      });
+
+      document.querySelectorAll('[data-tsec]').forEach(btn => {
+        btn.addEventListener('click', () => setInlineTimer(Number(btn.dataset.tsec), false));
+      });
+      document.getElementById('btn-timer-toggle').addEventListener('click', toggleInlineTimer);
+      document.getElementById('btn-timer-reset').addEventListener('click', () => setInlineTimer(classState.timerDuration, false));
+
+      // Modal Vòng Quay 2A1
+      document.getElementById('btn-wheel-center').addEventListener('click', spinWheel);
+      document.getElementById('btn-wheel-spin').addEventListener('click', spinWheel);
+
+      document.getElementById('btn-w-30s').addEventListener('click', () => {
+        if (!classState.lastWinnerId) return;
+        if (classState.wheelContext === 'warmup') {
+          classState.currentPracticingId = classState.lastWinnerId;
+          updateClassroomBarUI();
+          wheelModal.classList.add('hidden');
+          warmupModal.classList.remove('hidden');
+          startWarmupTimer(15);
+        } else {
+          assignPracticingStudent(classState.lastWinnerId, 30);
+        }
+      });
+      document.getElementById('btn-w-60s').addEventListener('click', () => {
+        if (!classState.lastWinnerId) return;
+        if (classState.wheelContext === 'warmup') {
+          classState.currentPracticingId = classState.lastWinnerId;
+          updateClassroomBarUI();
+          wheelModal.classList.add('hidden');
+          warmupModal.classList.remove('hidden');
+          startWarmupTimer(30);
+        } else {
+          assignPracticingStudent(classState.lastWinnerId, 60);
+        }
+      });
+      document.getElementById('btn-w-remove').addEventListener('click', () => {
+        const st = classState.students.find(s => s.id === classState.lastWinnerId);
+        if (st) {
+          st.active = false;
+          drawWheel();
+          renderWheelStatsAndHistory();
+          document.getElementById('winner-result-box').classList.add('hidden');
+          showToast(`Đã loại ${st.name} khỏi vòng quay!`, 'info');
+        }
+      });
+      document.getElementById('btn-w-keep').addEventListener('click', () => {
+        document.getElementById('winner-result-box').classList.add('hidden');
+      });
+
+      document.getElementById('btn-wheel-restore').addEventListener('click', () => {
+        classState.students.forEach(s => { s.active = true; });
+        drawWheel();
+        renderWheelStatsAndHistory();
+        showToast(`Đã khôi phục đủ ${classState.students.length} học sinh lên vòng quay!`, 'success');
+      });
+
+      document.getElementById('called-list-scroll').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pt-id]');
+        if (btn) addPointToStudent(btn.dataset.ptId);
+      });
+
+      const editBox = document.getElementById('edit-class-box');
+      const editArea = document.getElementById('edit-class-area');
+      document.getElementById('btn-toggle-edit').addEventListener('click', () => {
+        const willShow = editBox.classList.contains('hidden');
+        if (willShow) editArea.value = classState.students.map(s => s.name).join('\n');
+        editBox.classList.toggle('hidden');
+      });
+      document.getElementById('btn-edit-cancel').addEventListener('click', () => editBox.classList.add('hidden'));
+      document.getElementById('btn-edit-default').addEventListener('click', () => {
+        editArea.value = CLASS_2A1_DEFAULT.join('\n');
+        showToast('Đã nạp danh sách mặc định 30 HS lớp TC.CNTP-DP.2A1!', 'info');
+      });
+      document.getElementById('btn-edit-save').addEventListener('click', () => {
+        const lines = editArea.value
+          .split(/\r?\n/)
+          .map(line => line.replace(/^\s*\d+[\.\)\-\s]+/, '').trim())
+          .filter(Boolean);
+        if (!lines.length) {
+          showToast('Danh sách không được để trống!', 'warn');
+          return;
+        }
+        classState.students = buildStudentList(lines);
+        classState.calledHistory = [];
+        classState.currentPracticingId = null;
+        classState.lastWinnerId = null;
+        saveClassList();
+        drawWheel();
+        updateClassroomBarUI();
+        renderWheelStatsAndHistory();
+        document.getElementById('winner-result-box').classList.add('hidden');
+        editBox.classList.add('hidden');
+        showToast(`Đã lưu danh sách mới (${lines.length} học sinh)!`, 'success');
+      });
+    });
+  </script>
+</body>
+</html>
